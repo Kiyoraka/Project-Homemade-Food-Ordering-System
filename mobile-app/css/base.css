@@ -1,0 +1,29 @@
+/* ============================================================
+   Mobile-app -- Base
+   Imports theme tokens and tunes mobile typography.
+   ============================================================ */
+
+@import url('../../shared/theme-tokens.css');
+
+body {
+  background-color: #2A1810;  /* deep walnut behind phone frame */
+  background-image: none;
+  color: var(--clr-ink);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-normal);
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: var(--sp-5);
+}
+
+/* Mobile-app uses a tighter heading scale (smaller viewport) */
+h1 { font-size: var(--fs-xl); margin: 0 0 var(--sp-3); }
+h2 { font-size: var(--fs-lg); margin: 0 0 var(--sp-3); }
+h3 { font-size: var(--fs-md); margin: 0 0 var(--sp-2); }
+
+p { margin: 0 0 var(--sp-3); font-size: var(--fs-sm); }
+
+img { max-width: 100%; }
+
+.hidden { display: none !important; }

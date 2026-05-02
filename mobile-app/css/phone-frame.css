@@ -1,0 +1,159 @@
+/* ============================================================
+   Mobile-app -- Phone Frame
+   Wraps each page in an iPhone-style frame (375x812) so the
+   mobile app aesthetic shows when viewed on desktop browser.
+   ============================================================ */
+
+.phone-frame {
+  width: var(--phone-w);
+  height: var(--phone-h);
+  background: var(--clr-cream);
+  background-image: var(--texture-paper-grain);
+  border-radius: var(--phone-radius);
+  overflow: hidden;
+  position: relative;
+  box-shadow:
+    0 0 0 8px #1F0E07,
+    0 0 0 10px #3A1F0F,
+    0 30px 80px rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Notch */
+.phone-frame::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: var(--phone-notch-w);
+  height: var(--phone-notch-h);
+  background: #1F0E07;
+  border-radius: 0 0 var(--radius-md) var(--radius-md);
+  z-index: 10;
+}
+
+/* Status bar (mock) */
+.status-bar {
+  height: 36px;
+  padding: 8px var(--sp-5);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  font-weight: var(--fw-semibold);
+  color: var(--clr-ink);
+  background: transparent;
+  position: relative;
+  z-index: 5;
+  flex-shrink: 0;
+}
+
+.status-bar__time { font-feature-settings: var(--num-tabular); }
+
+.status-bar__icons {
+  display: flex;
+  gap: var(--sp-1);
+  font-size: 11px;
+  letter-spacing: var(--ls-tight);
+}
+
+/* App content area scrollable */
+.phone-content {
+  flex: 1;
+  overflow-y: auto;
+  padding-bottom: calc(var(--bottom-tab-h) + var(--sp-2));
+}
+
+.phone-content--no-tab {
+  padding-bottom: 0;
+}
+
+/* Page header (back button + title) */
+.app-header {
+  padding: var(--sp-3) var(--sp-4);
+  border-bottom: 1px solid var(--clr-border);
+  background: var(--clr-card);
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sticky);
+}
+
+.app-header__back {
+  background: transparent;
+  border: none;
+  font-size: var(--fs-md);
+  color: var(--clr-primary-deep);
+  cursor: pointer;
+  padding: var(--sp-1);
+}
+
+.app-header__title {
+  font-family: var(--font-display);
+  font-size: var(--fs-md);
+  font-weight: var(--fw-bold);
+  color: var(--clr-ink);
+  flex: 1;
+}
+
+/* Bottom tab bar */
+.bottom-tab {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: var(--bottom-tab-h);
+  background: var(--clr-card);
+  border-top: 1px solid var(--clr-border);
+  display: flex;
+  z-index: var(--z-sticky);
+  box-shadow: 0 -4px 16px rgba(168, 66, 26, 0.06);
+}
+
+.bottom-tab__item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: var(--sp-1);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  color: var(--clr-soft-brown);
+  font-size: 10px;
+  font-weight: var(--fw-medium);
+  transition: color var(--t-base);
+}
+
+.bottom-tab__item:hover {
+  color: var(--clr-primary-deep);
+}
+
+.bottom-tab__item.is-active {
+  color: var(--clr-primary);
+}
+
+.bottom-tab__icon {
+  font-size: var(--fs-lg);
+  line-height: 1;
+}
+
+.bottom-tab__label {
+  font-size: 10px;
+  letter-spacing: var(--ls-tight);
+}
+
+/* Multi-frame container for showing app screens side-by-side */
+.frame-row {
+  display: flex;
+  gap: var(--sp-7);
+  flex-wrap: wrap;
+  justify-content: center;
+}

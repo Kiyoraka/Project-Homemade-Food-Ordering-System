@@ -54,7 +54,7 @@ const MENU = [
     image: "img/dishes/nasi-lemak.jpg",
     description: "Coconut rice with sambal ikan bilis, anchovies, peanuts, boiled egg, and cucumber slices.",
     available: true,
-    tags: ["halal", "spicy", "signature"],
+    tags: ["spicy", "signature"],
     stock: 15,
     badge: "Today's Pick"
   },
@@ -66,7 +66,7 @@ const MENU = [
     image: "img/dishes/rendang.jpg",
     description: "Slow-cooked beef in spiced coconut gravy. Six hours over low heat.",
     available: true,
-    tags: ["halal", "spicy"],
+    tags: ["spicy"],
     stock: 8,
     badge: null
   },
@@ -78,7 +78,7 @@ const MENU = [
     image: "img/dishes/ayam-merah.jpg",
     description: "Chicken simmered in tomato-chilli paste with lemongrass and ginger.",
     available: true,
-    tags: ["halal", "mild"],
+    tags: ["mild"],
     stock: 12,
     badge: null
   },
@@ -90,7 +90,7 @@ const MENU = [
     image: "img/dishes/sambal-udang.jpg",
     description: "Prawns and stinky beans in fiery sambal. Best with steamed rice.",
     available: false,
-    tags: ["halal", "spicy"],
+    tags: ["spicy"],
     stock: 0,
     badge: null
   },
@@ -102,7 +102,7 @@ const MENU = [
     image: "img/dishes/kuih-keria.jpg",
     description: "Sweet potato doughnuts coated in caramelised sugar. Six pieces.",
     available: true,
-    tags: ["halal", "sweet"],
+    tags: ["sweet"],
     stock: 20,
     badge: null
   },
@@ -114,7 +114,7 @@ const MENU = [
     image: "img/dishes/sayur-lodeh.jpg",
     description: "Mixed vegetables (cabbage, carrot, long beans) in coconut curry broth.",
     available: true,
-    tags: ["halal", "vegan-option"],
+    tags: ["vegan-option"],
     stock: 10,
     badge: null
   },
@@ -126,7 +126,7 @@ const MENU = [
     image: "img/dishes/acar-buah.jpg",
     description: "Tangy pickled fruits and vegetables with peanuts and sesame.",
     available: true,
-    tags: ["halal", "vegan", "tangy"],
+    tags: ["vegan", "tangy"],
     stock: 18,
     badge: null
   },
@@ -138,7 +138,7 @@ const MENU = [
     image: "img/dishes/sambal-belacan.jpg",
     description: "Pounded chilli with shrimp paste and lime. Jar of 100g.",
     available: true,
-    tags: ["halal", "spicy"],
+    tags: ["spicy"],
     stock: 25,
     badge: null
   },
@@ -150,7 +150,7 @@ const MENU = [
     image: "img/dishes/bubur-cha-cha.jpg",
     description: "Coconut milk dessert with sweet potato, yam, and tapioca pearls. Served warm.",
     available: true,
-    tags: ["halal", "sweet"],
+    tags: ["sweet"],
     stock: 14,
     badge: null
   },
@@ -162,7 +162,7 @@ const MENU = [
     image: "img/dishes/teh-tarik.jpg",
     description: "Pulled tea with condensed milk. Ordered hot or iced.",
     available: true,
-    tags: ["halal", "sweet"],
+    tags: ["sweet"],
     stock: 30,
     badge: null
   },
@@ -174,7 +174,7 @@ const MENU = [
     image: "img/dishes/bandung.jpg",
     description: "Rose syrup with evaporated milk over ice. Mama's grandmother's recipe.",
     available: true,
-    tags: ["halal", "sweet"],
+    tags: ["sweet"],
     stock: 22,
     badge: null
   },
@@ -186,7 +186,7 @@ const MENU = [
     image: "img/dishes/kuih-lapis.jpg",
     description: "Nine-layer steamed cake in pandan and rose. Eight slices.",
     available: true,
-    tags: ["halal", "sweet"],
+    tags: ["sweet"],
     stock: 9,
     badge: null
   }

@@ -4,18 +4,18 @@
    ============================================================ */
 
 const MENU_ADMIN = [
-  { id: "m01", name: "Nasi Lemak Special", category: "mains",    price: 8.00,  stock: 15, available: true,  tags: ["halal","spicy","signature"] },
-  { id: "m02", name: "Rendang Daging",     category: "mains",    price: 18.00, stock: 8,  available: true,  tags: ["halal","spicy"] },
-  { id: "m03", name: "Ayam Masak Merah",   category: "mains",    price: 14.00, stock: 12, available: true,  tags: ["halal","mild"] },
-  { id: "m04", name: "Sambal Udang Petai", category: "sambals",  price: 12.00, stock: 0,  available: false, tags: ["halal","spicy"] },
-  { id: "m05", name: "Kuih Keria",         category: "desserts", price: 5.00,  stock: 20, available: true,  tags: ["halal","sweet"] },
-  { id: "m06", name: "Sayur Lodeh",        category: "sides",    price: 7.00,  stock: 10, available: true,  tags: ["halal","vegan-option"] },
-  { id: "m07", name: "Acar Buah",          category: "sides",    price: 4.50,  stock: 18, available: true,  tags: ["halal","vegan","tangy"] },
-  { id: "m08", name: "Sambal Belacan",     category: "sambals",  price: 3.50,  stock: 25, available: true,  tags: ["halal","spicy"] },
-  { id: "m09", name: "Bubur Cha Cha",      category: "desserts", price: 6.00,  stock: 14, available: true,  tags: ["halal","sweet"] },
-  { id: "m10", name: "Teh Tarik",          category: "drinks",   price: 4.00,  stock: 30, available: true,  tags: ["halal","sweet"] },
-  { id: "m11", name: "Air Bandung",        category: "drinks",   price: 4.00,  stock: 22, available: true,  tags: ["halal","sweet"] },
-  { id: "m12", name: "Kuih Lapis",         category: "desserts", price: 5.50,  stock: 9,  available: true,  tags: ["halal","sweet"] }
+  { id: "m01", name: "Nasi Lemak Special", category: "mains",    price: 8.00,  stock: 15, available: true,  tags: ["spicy","signature"] },
+  { id: "m02", name: "Rendang Daging",     category: "mains",    price: 18.00, stock: 8,  available: true,  tags: ["spicy"] },
+  { id: "m03", name: "Ayam Masak Merah",   category: "mains",    price: 14.00, stock: 12, available: true,  tags: ["mild"] },
+  { id: "m04", name: "Sambal Udang Petai", category: "sambals",  price: 12.00, stock: 0,  available: false, tags: ["spicy"] },
+  { id: "m05", name: "Kuih Keria",         category: "desserts", price: 5.00,  stock: 20, available: true,  tags: ["sweet"] },
+  { id: "m06", name: "Sayur Lodeh",        category: "sides",    price: 7.00,  stock: 10, available: true,  tags: ["vegan-option"] },
+  { id: "m07", name: "Acar Buah",          category: "sides",    price: 4.50,  stock: 18, available: true,  tags: ["vegan","tangy"] },
+  { id: "m08", name: "Sambal Belacan",     category: "sambals",  price: 3.50,  stock: 25, available: true,  tags: ["spicy"] },
+  { id: "m09", name: "Bubur Cha Cha",      category: "desserts", price: 6.00,  stock: 14, available: true,  tags: ["sweet"] },
+  { id: "m10", name: "Teh Tarik",          category: "drinks",   price: 4.00,  stock: 30, available: true,  tags: ["sweet"] },
+  { id: "m11", name: "Air Bandung",        category: "drinks",   price: 4.00,  stock: 22, available: true,  tags: ["sweet"] },
+  { id: "m12", name: "Kuih Lapis",         category: "desserts", price: 5.50,  stock: 9,  available: true,  tags: ["sweet"] }
 ];
 
 const ORDERS = [

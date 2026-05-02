@@ -10,18 +10,13 @@ data ready to view in any browser.
 
 ## Quick start
 
-**Recommended**: open `index.html` at the project root — it's a
-launcher page with three cards linking to each set.
-
-```
-index.html    <- root launcher (start here)
-```
-
-Or jump straight to a specific set:
+Opening the project folder in a browser auto-redirects to the customer
+landing page (root `index.html` is a meta-refresh stub pointing at
+`desktop/index.html`). To jump elsewhere:
 
 | Set | Folder | Open this file | Purpose |
 |---|---|---|---|
-| Desktop public site | `desktop/` | `desktop/index.html` | Wide-canvas customer-facing site |
+| Desktop public site | `desktop/` | `desktop/index.html` | Wide-canvas customer-facing site (default) |
 | Mobile-app mockup | `mobile-app/` | `mobile-app/index.html` | Phone-frame native-app aesthetic |
 | Admin dashboard | `admin/` | `admin/dashboard.html` | Operations tool for the cook/owner |
 
@@ -38,7 +33,7 @@ npx serve .
 
 Then visit:
 
-- **Launcher** (recommended): <http://localhost:8000/>
+- Root (auto-redirects to desktop): <http://localhost:8000/>
 - Desktop: <http://localhost:8000/desktop/>
 - Mobile app: <http://localhost:8000/mobile-app/>
 - Admin: <http://localhost:8000/admin/dashboard.html>
@@ -95,7 +90,7 @@ The notification bell (top-right) shows mock notifications from
 
 ```
 .
-├── index.html                  root launcher — pick a set
+├── index.html                  meta-refresh redirect to desktop/
 ├── README.md
 ├── .gitignore
 ├── shared/

@@ -1,0 +1,104 @@
+/* ============================================================
+   Desktop -- Base
+   Imports theme tokens, sets desktop typography and body baseline.
+   ============================================================ */
+
+@import url('../../shared/theme-tokens.css');
+
+/* ---- Body baseline (desktop) ---- */
+body {
+  min-height: 100vh;
+  font-size: var(--fs-base);
+  line-height: var(--lh-normal);
+}
+
+/* ---- Headings (desktop scale) ---- */
+h1 {
+  font-size: var(--fs-4xl);
+  letter-spacing: var(--ls-tight);
+}
+
+h2 {
+  font-size: var(--fs-3xl);
+}
+
+h3 {
+  font-size: var(--fs-2xl);
+}
+
+h4 {
+  font-size: var(--fs-xl);
+}
+
+/* ---- Section spacing rhythm ---- */
+section {
+  padding-block: var(--sp-8);
+}
+
+section + section {
+  border-top: 1px dashed var(--clr-border);
+}
+
+/* ---- Lists (un-bulleted by default in marketing pages) ---- */
+ul.bare,
+ol.bare {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* ---- Images ---- */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* ---- Section eyebrow / kicker (small uppercase label above headings) ---- */
+.eyebrow {
+  display: inline-block;
+  text-transform: uppercase;
+  letter-spacing: var(--ls-wider);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semibold);
+  color: var(--clr-copper);
+  margin-bottom: var(--sp-2);
+}
+
+/* ---- Section headline pattern (eyebrow + headline + sub) ---- */
+.section-head {
+  text-align: center;
+  max-width: var(--max-w-narrow);
+  margin: 0 auto var(--sp-6);
+}
+
+.section-head .handwritten {
+  display: block;
+  font-size: var(--fs-2xl);
+  margin-bottom: var(--sp-1);
+}
+
+/* ---- Hand-drawn divider (copper sprig motif) ---- */
+.divider-sprig {
+  display: block;
+  width: 80px;
+  height: 12px;
+  margin: var(--sp-4) auto;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    var(--clr-copper) 25%,
+    var(--clr-accent-amber) 50%,
+    var(--clr-copper) 75%,
+    transparent 100%);
+  border-radius: var(--radius-pill);
+  opacity: 0.7;
+}
+
+/* ---- Print niceties ---- */
+@media print {
+  body {
+    background: white;
+    color: black;
+  }
+  nav, footer, .cart-drawer, .btn { display: none; }
+}

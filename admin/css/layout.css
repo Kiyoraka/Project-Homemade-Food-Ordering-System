@@ -216,3 +216,175 @@
 @media (max-width: 1100px) {
   .two-col { grid-template-columns: 1fr; }
 }
+
+/* ============================================================
+   MOBILE NATIVE APP MODE (under 768px)
+   Hide sidebar, show bottom-tab nav, stack stat cards 2x2,
+   convert tables to card lists.
+   ============================================================ */
+@media (max-width: 768px) {
+  .admin-app {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-sidebar {
+    display: none;
+  }
+
+  .admin-topbar {
+    padding: var(--sp-3) var(--sp-4);
+    min-height: 56px;
+  }
+
+  .admin-topbar__title h1 {
+    font-size: var(--fs-md);
+    margin: 0;
+  }
+
+  .admin-topbar__title .text-muted {
+    display: none;
+  }
+
+  .admin-topbar__actions .user-menu__btn span:not(.user-menu__avatar) {
+    display: none;
+  }
+
+  .admin-main {
+    padding: var(--sp-4);
+    padding-bottom: calc(var(--bottom-tab-h) + var(--sp-5));
+    background-image: var(--texture-paper-grain);
+  }
+
+  .stat-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--sp-3);
+  }
+
+  .two-col {
+    grid-template-columns: 1fr;
+    gap: var(--sp-4);
+  }
+
+  /* ---- Tables become card lists ---- */
+  .data-table {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    border-radius: 0;
+    overflow: visible;
+  }
+
+  .data-table__head {
+    display: none;
+  }
+
+  .data-table__row,
+  .dash-orders-condensed {
+    display: grid !important;
+    grid-template-columns: auto 1fr auto !important;
+    grid-template-areas:
+      "id customer status"
+      "items total action";
+    gap: var(--sp-1) var(--sp-3);
+    background: var(--clr-card);
+    border: 1px solid var(--clr-border);
+    border-radius: var(--radius-md);
+    padding: var(--sp-3) var(--sp-4);
+    margin-bottom: var(--sp-2);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .data-table--orders .data-table__row > :nth-child(1),
+  .dash-orders-condensed > :nth-child(1) { grid-area: id; }
+  .data-table--orders .data-table__row > :nth-child(2),
+  .dash-orders-condensed > :nth-child(2) { grid-area: customer; font-weight: var(--fw-semibold); }
+  .data-table--orders .data-table__row > :nth-child(3) { grid-area: items; color: var(--clr-soft-brown); font-size: var(--fs-xs); }
+  .data-table--orders .data-table__row > :nth-child(4),
+  .dash-orders-condensed > :nth-child(3) { grid-area: total; font-weight: var(--fw-bold); color: var(--clr-primary-deep); }
+  .data-table--orders .data-table__row > :nth-child(5),
+  .dash-orders-condensed > :nth-child(4) { grid-area: status; justify-self: end; }
+  .data-table--orders .data-table__row > :nth-child(6) { grid-area: action; justify-self: end; }
+  .dash-orders-condensed .dash-time { grid-area: items; color: var(--clr-soft-brown); font-size: var(--fs-xs); }
+
+  /* Menu CRUD table -> cards */
+  .data-table--menu .data-table__row {
+    grid-template-columns: 56px 1fr auto !important;
+    grid-template-areas:
+      "img name actions"
+      "img meta toggle" !important;
+    gap: var(--sp-2) var(--sp-3);
+  }
+  .data-table--menu .data-table__row > :nth-child(1) { grid-area: img; }
+  .data-table--menu .data-table__row > :nth-child(2) { grid-area: name; font-weight: var(--fw-semibold); }
+  .data-table--menu .data-table__row > :nth-child(3) { grid-area: meta; color: var(--clr-soft-brown); font-size: var(--fs-xs); }
+  .data-table--menu .data-table__row > :nth-child(4) { grid-area: meta; color: var(--clr-primary-deep); font-weight: var(--fw-bold); justify-self: end; }
+  .data-table--menu .data-table__row > :nth-child(5) { display: none; }
+  .data-table--menu .data-table__row > :nth-child(6) { grid-area: toggle; justify-self: end; }
+  .data-table--menu .data-table__row > :nth-child(7) { grid-area: actions; justify-self: end; }
+
+  /* Toolbar stacks */
+  .orders-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .orders-toolbar__filters {
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    padding-bottom: var(--sp-1);
+    scrollbar-width: none;
+  }
+  .orders-toolbar__filters::-webkit-scrollbar { display: none; }
+
+  /* Settings tabs full-width */
+  .settings-tabs {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  /* ---- Bottom tab nav ---- */
+  .admin-bottom-tab {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: var(--bottom-tab-h);
+    background: var(--clr-card);
+    border-top: 1px solid var(--clr-border);
+    display: flex;
+    z-index: var(--z-sticky);
+    box-shadow: 0 -4px 16px rgba(168, 66, 26, 0.06);
+    padding-bottom: env(safe-area-inset-bottom, 0);
+  }
+
+  .admin-bottom-tab__item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    color: var(--clr-soft-brown);
+    text-decoration: none;
+    font-size: 10px;
+    font-weight: var(--fw-medium);
+    padding: var(--sp-1);
+    transition: color var(--t-base);
+  }
+
+  .admin-bottom-tab__item.is-active { color: var(--clr-primary); }
+  .admin-bottom-tab__item:hover     { color: var(--clr-primary-deep); }
+
+  .admin-bottom-tab__icon {
+    font-size: var(--fs-lg);
+    line-height: 1;
+  }
+
+  /* Drawer becomes near-full-screen on mobile */
+  .drawer { width: 100%; }
+}
+
+/* Hide bottom-tab on desktop */
+@media (min-width: 769px) {
+  .admin-bottom-tab { display: none; }
+}

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Track Order — Mama Aminah's Kitchen</title>
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+  <style>
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html">
+        <span class="brand__mark">A</span>
+        <span>Mama Aminah's</span>
+      </a>
+      <nav class="top-nav">
+        <a class="top-nav__link" href="index.html">Home</a>
+        <a class="top-nav__link" href="about.html">About</a>
+        <a class="top-nav__link" href="menu.html">Menu</a>
+        <a class="top-nav__link is-active" href="track.html">Track</a>
+      </nav>
+      <button class="cart-trigger" data-cart-open>
+        <span>Cart</span>
+        <span class="cart-trigger__count" data-cart-count>0</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="track-page">
+    <div class="container container-narrow">
+      <div class="section-head">
+        <span class="handwritten">~ Where's my food? ~</span>
+        <h1>Track your order</h1>
+        <span class="divider-sprig"></span>
+        <p class="text-muted">Enter the order ID we sent you. Try the demo ID <strong>1042</strong>.</p>
+      </div>
+
+      <form data-track-form class="track-form" autocomplete="off">
+        <input type="text"
+               class="input"
+               data-track-input
+               placeholder="Order ID, e.g. 1042"
+               aria-label="Order ID"
+               required />
+        <button type="submit" class="btn btn--primary btn--lg">Track</button>
+      </form>
+
+      <!-- Empty state -->
+      <div data-track-empty style="text-align:center;padding:48px;color:var(--clr-soft-brown)">
+        <p data-track-empty-msg>Enter your order ID to track its status.</p>
+      </div>
+
+      <!-- Result state -->
+      <div data-track-result class="hidden">
+        <div class="timeline" data-timeline></div>
+
+        <h3 style="margin-top:48px">Order details</h3>
+        <span class="divider-sprig"></span>
+        <div class="order-summary" data-order-summary></div>
+
+        <p class="text-muted" style="text-align:center;margin-top:32px">
+          Need help? Call <a href="tel:+60123456789">+60 12-345 6789</a>
+          or <a href="https://wa.me/60123456789">WhatsApp Mama</a>.
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__bottom">
+        &copy; 2026 Mama Aminah's Kitchen.
+      </div>
+    </div>
+  </footer>
+
+  <div class="cart-drawer-backdrop"></div>
+  <aside class="cart-drawer">
+    <div class="cart-drawer__head">
+      <h3 class="cart-drawer__title">Your Cart</h3>
+      <button class="cart-drawer__close" data-cart-close>&times;</button>
+    </div>
+    <div class="cart-drawer__body" data-cart-body></div>
+    <div class="cart-drawer__foot">
+      <div class="cart-drawer__total">
+        <span>Subtotal</span>
+        <span data-cart-total class="tabular">RM 0.00</span>
+      </div>
+      <button class="btn btn--primary btn--block btn--lg" data-cart-checkout>Checkout</button>
+    </div>
+  </aside>
+
+  <script src="js/data.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/track.js"></script>
+</body>
+</html>

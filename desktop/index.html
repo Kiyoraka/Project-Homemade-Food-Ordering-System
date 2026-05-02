@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mama Aminah's Kitchen — Made with love, delivered warm</title>
+  <meta name="description" content="Authentic homemade meals from a single home cook in Bangsar. Three generations of family recipes, fresh daily." />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html">
+        <span class="brand__mark">A</span>
+        <span>Mama Aminah's</span>
+      </a>
+      <nav class="top-nav" aria-label="Main">
+        <a class="top-nav__link is-active" href="index.html">Home</a>
+        <a class="top-nav__link" href="about.html">About</a>
+        <a class="top-nav__link" href="menu.html">Menu</a>
+        <a class="top-nav__link" href="track.html">Track</a>
+      </nav>
+      <button class="cart-trigger" data-cart-open aria-label="Open cart">
+        <span>Cart</span>
+        <span class="cart-trigger__count" data-cart-count>0</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero container">
+      <div class="hero__grid">
+        <div class="hero__media" role="img" aria-label="Mama Aminah at the kitchen counter"></div>
+        <div class="hero__copy">
+          <span class="handwritten">~ Welcome home ~</span>
+          <h1 class="hero__title">Made with <em>love</em>, delivered warm</h1>
+          <p class="hero__lede">Authentic homemade meals from Mama's kitchen in Bangsar. Three generations of family recipes, prepared the morning of delivery, never the day before.</p>
+          <div class="hero__cta-row">
+            <a href="menu.html" class="btn btn--primary btn--lg">Order today's menu</a>
+            <a href="about.html" class="btn btn--ghost btn--lg">Read our story</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SPECIALS -->
+    <section class="specials">
+      <div class="container">
+        <div class="section-head">
+          <span class="handwritten">Today's specials~</span>
+          <h2>Fresh from the kitchen</h2>
+          <span class="divider-sprig"></span>
+        </div>
+        <div class="grid-cards" data-specials-grid></div>
+      </div>
+    </section>
+
+    <!-- ABOUT TEASER -->
+    <section class="container">
+      <div class="about-teaser">
+        <div class="about-teaser__visual" role="img" aria-label="Mama's heritage kitchen"></div>
+        <div>
+          <span class="eyebrow">Our story</span>
+          <h2>Three generations, one kitchen</h2>
+          <p>Mama Aminah learned to cook from her mother, who learned from her mother before her. Recipes are written in margin notes on old exercise books, in Bahasa Melayu and a little Jawi script.</p>
+          <p>Every dish is cooked the same morning it's delivered, with ingredients sourced from Pasar Bangsar before sunrise.</p>
+          <a href="about.html" class="btn btn--ghost">Read our story</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="container">
+      <div class="section-head">
+        <span class="handwritten">Kind words~</span>
+        <h2>What customers say</h2>
+        <span class="divider-sprig"></span>
+      </div>
+      <div class="grid-cards" id="testimonials"></div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__grid">
+        <div class="site-footer__col">
+          <h4>Mama Aminah's Kitchen</h4>
+          <p>Made with love, delivered warm. Three generations of family recipes from a small kitchen in Bangsar.</p>
+        </div>
+        <div class="site-footer__col">
+          <h4>Hours</h4>
+          <ul class="bare">
+            <li>Mon to Sat: 10:00 - 20:00</li>
+            <li>Sunday: closed</li>
+          </ul>
+        </div>
+        <div class="site-footer__col">
+          <h4>Delivery zones</h4>
+          <ul class="bare">
+            <li>Bangsar</li>
+            <li>Mid Valley</li>
+            <li>Brickfields</li>
+            <li>KL Sentral</li>
+            <li>Bangsar South</li>
+          </ul>
+        </div>
+        <div class="site-footer__col">
+          <h4>Contact</h4>
+          <ul class="bare">
+            <li><a href="tel:+60123456789">+60 12-345 6789</a></li>
+            <li><a href="https://wa.me/60123456789">WhatsApp</a></li>
+            <li><a href="mailto:hello@dapurmama.my">hello@dapurmama.my</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="site-footer__bottom">
+        &copy; 2026 Mama Aminah's Kitchen. All recipes belong to the family.
+      </div>
+    </div>
+  </footer>
+
+  <!-- CART DRAWER -->
+  <div class="cart-drawer-backdrop"></div>
+  <aside class="cart-drawer" aria-label="Cart">
+    <div class="cart-drawer__head">
+      <h3 class="cart-drawer__title">Your Cart</h3>
+      <button class="cart-drawer__close" data-cart-close aria-label="Close">&times;</button>
+    </div>
+    <div class="cart-drawer__body" data-cart-body></div>
+    <div class="cart-drawer__foot">
+      <div class="cart-drawer__total">
+        <span>Subtotal</span>
+        <span data-cart-total class="tabular">RM 0.00</span>
+      </div>
+      <button class="btn btn--primary btn--block btn--lg" data-cart-checkout>
+        Checkout
+      </button>
+    </div>
+  </aside>
+
+  <script src="js/data.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/menu-render.js"></script>
+  <script>
+    // Render testimonials inline (small enough to live here)
+    document.addEventListener("DOMContentLoaded", () => {
+      const target = document.getElementById("testimonials");
+      if (target && typeof TESTIMONIALS !== "undefined") {
+        target.innerHTML = TESTIMONIALS.slice(0, 3).map(t => `
+          <article class="testimonial-card">
+            <div class="testimonial-card__stars">${"&#9733;".repeat(t.rating)}</div>
+            <p class="testimonial-card__quote">"${t.quote}"</p>
+            <p class="testimonial-card__author">— ${t.author}, ${t.location}</p>
+          </article>
+        `).join("");
+      }
+    });
+  </script>
+</body>
+</html>

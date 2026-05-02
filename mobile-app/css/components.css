@@ -199,12 +199,26 @@
   border: none;
 }
 
-/* ---- Picks grid (today's picks -- 2-column layout) ---- */
-.m-picks-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
+/* ---- Picks scroll (today's picks -- 2-up snap-scroll, 4 total) ----
+   Two cards visible at a time, swipe horizontally to reveal next pair.
+   Each card snaps cleanly to the start so partial cards never linger. */
+.m-picks-scroll {
+  display: flex;
   gap: var(--sp-3);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
   padding: 0 var(--sp-4) var(--sp-4);
+  scrollbar-width: none;
+}
+
+.m-picks-scroll::-webkit-scrollbar { display: none; }
+
+.m-picks-scroll .pick-card {
+  flex-shrink: 0;
+  /* Each card = 50% of content area minus half the gap so two fit cleanly */
+  width: calc((100% - var(--sp-3)) / 2);
+  scroll-snap-align: start;
 }
 
 /* Legacy horizontal-scroll wrapper kept for backwards compatibility

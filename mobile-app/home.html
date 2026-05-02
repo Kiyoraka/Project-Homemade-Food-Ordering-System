@@ -145,7 +145,7 @@
       </div>
       <div class="m-topbar__center"></div>
       <div class="m-topbar__right">
-        <button class="admin-login-trigger" data-admin-login>Admin</button>
+        <button class="admin-login-trigger" data-admin-login>Login</button>
       </div>
     </header>
 
@@ -163,7 +163,7 @@
       <h3>Today's picks</h3>
       <a href="menu.html">View all</a>
     </div>
-    <div class="m-picks-grid" id="picks"></div>
+    <div class="m-picks-scroll" id="picks"></div>
 
     <!-- ABOUT TEASER -->
     <section class="m-about">
@@ -195,8 +195,8 @@
 <script src="../shared/admin-login.js"></script>
 <script>
 document.addEventListener("DOMContentLoaded", () => {
-  // Today's picks (2-column grid)
-  const picks = MENU.filter(m => m.available).slice(0, 2);
+  // Today's picks (4 items, 2 visible at a time via snap-scroll)
+  const picks = MENU.filter(m => m.available).slice(0, 4);
   document.getElementById("picks").innerHTML = picks.map(item => `
     <div class="pick-card" onclick="mAdd('${item.id}')">
       <div class="pick-card__media"></div>

@@ -27,7 +27,10 @@
     ".login-modal__field label{display:block;font-size:12px;font-weight:600;color:var(--clr-ink-muted);margin-bottom:4px;text-transform:uppercase;letter-spacing:0.04em;}",
     ".login-modal__field input{width:100%;padding:10px 14px;border:1px solid var(--clr-border);border-radius:8px;font-size:14px;font-family:var(--font-body);background:var(--clr-card);color:var(--clr-ink);}",
     ".login-modal__field input:focus{outline:none;border-color:var(--clr-primary);box-shadow:0 0 0 3px var(--clr-primary-soft);}",
-    ".login-modal__hint{margin:14px 0 0;font-size:11px;color:var(--clr-soft-brown);text-align:center;padding:8px;background:var(--clr-cream);border-radius:6px;font-family:ui-monospace,monospace;}",
+    ".login-modal__hint{margin:14px 0 0;font-size:11px;color:var(--clr-soft-brown);text-align:center;padding:8px;background:var(--clr-cream);border-radius:6px;font-family:ui-monospace,monospace;width:100%;border:1px dashed var(--clr-border);cursor:pointer;transition:all 200ms;display:block;}",
+    ".login-modal__hint:hover{background:var(--clr-primary-soft);border-color:var(--clr-primary);color:var(--clr-primary-deep);}",
+    ".login-modal__hint strong{color:var(--clr-primary-deep);font-weight:600;}",
+    ".login-modal__hint em{font-style:normal;text-transform:uppercase;letter-spacing:0.04em;font-size:10px;opacity:0.7;}",
     ".admin-login-trigger{display:inline-flex;align-items:center;gap:6px;padding:var(--sp-2) var(--sp-4);background:transparent;border:1px solid var(--clr-border-strong);border-radius:var(--radius-pill);color:var(--clr-ink);font-size:var(--fs-sm);font-weight:500;cursor:pointer;transition:all 200ms;font-family:var(--font-body);line-height:1;}",
     ".admin-login-trigger:hover{border-color:var(--clr-primary);color:var(--clr-primary-deep);background:var(--clr-primary-soft);}"
   ].join("");
@@ -53,7 +56,9 @@
     '      </div>',
     '      <button type="submit" class="btn btn--primary btn--block btn--lg">Sign in</button>',
     '    </form>',
-    '    <p class="login-modal__hint">Demo: admin@gmail.com / admin123</p>',
+    '    <button type="button" class="login-modal__hint" data-login-fill>',
+    '      Demo: <strong>admin@gmail.com</strong> / <strong>admin123</strong> &middot; <em>click to fill</em>',
+    '    </button>',
     '  </div>',
     '</div>'
   ].join("");
@@ -131,6 +136,19 @@
       if (e.target === e.currentTarget) close();
     });
     document.querySelector("[data-login-form]")?.addEventListener("submit", attempt);
+
+    // Click-to-fill demo credentials
+    document.querySelector("[data-login-fill]")?.addEventListener("click", function () {
+      var emailEl = document.getElementById("lm-email");
+      var passEl  = document.getElementById("lm-pass");
+      if (emailEl) emailEl.value = ADMIN_EMAIL;
+      if (passEl)  passEl.value  = ADMIN_PASS;
+      // Clear any prior error and focus submit so Enter signs in
+      var err = document.querySelector("[data-login-error]");
+      err && err.classList.remove("is-shown");
+      var submitBtn = document.querySelector("[data-login-form] button[type=submit]");
+      submitBtn && submitBtn.focus();
+    });
 
     // ESC closes
     document.addEventListener("keydown", function (e) {

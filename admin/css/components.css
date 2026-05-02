@@ -769,6 +769,10 @@
 /* ============================================================
    USER MENU
    ============================================================ */
+.user-menu {
+  position: relative;
+}
+
 .user-menu__btn {
   display: inline-flex;
   align-items: center;
@@ -796,6 +800,87 @@
   place-items: center;
   font-weight: var(--fw-bold);
   font-size: var(--fs-xs);
+}
+
+.user-menu__dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 220px;
+  background: var(--clr-card);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  z-index: var(--z-dropdown);
+  display: none;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.user-menu__dropdown.is-open { display: flex; }
+
+.user-menu__head {
+  padding: var(--sp-3) var(--sp-4);
+  border-bottom: 1px solid var(--clr-border);
+  background: var(--clr-cream);
+}
+
+.user-menu__head strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: var(--fs-sm);
+  color: var(--clr-ink);
+}
+
+.user-menu__head small {
+  font-size: var(--fs-xs);
+  color: var(--clr-soft-brown);
+  font-feature-settings: var(--num-tabular);
+}
+
+.user-menu__item {
+  padding: var(--sp-3) var(--sp-4);
+  font-size: var(--fs-sm);
+  color: var(--clr-ink);
+  text-decoration: none;
+  border: none;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--t-base);
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  font-family: var(--font-body);
+  width: 100%;
+  border-radius: 0;
+}
+
+.user-menu__item:hover { background: var(--clr-surface-soft); }
+
+.user-menu__item__icon {
+  display: inline-grid;
+  place-items: center;
+  width: 18px;
+  color: var(--clr-soft-brown);
+}
+
+.user-menu__divider {
+  height: 1px;
+  background: var(--clr-border);
+  margin: 0;
+}
+
+.user-menu__item--danger {
+  color: var(--clr-alert);
+}
+
+.user-menu__item--danger:hover {
+  background: var(--clr-alert-soft);
+}
+
+.user-menu__item--danger .user-menu__item__icon {
+  color: var(--clr-alert);
 }
 
 /* ============================================================

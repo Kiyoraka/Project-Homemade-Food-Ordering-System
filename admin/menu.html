@@ -38,13 +38,22 @@
         </div>
         <div class="admin-topbar__actions">
           <div class="notif-wrap">
-            <button class="notif-btn" data-notif-toggle><span>&#9888;</span><span class="notif-btn__count" data-notif-count>0</span></button>
+            <button class="notif-btn" data-notif-toggle><span>&#128276;</span><span class="notif-btn__count" data-notif-count>0</span></button>
             <div class="notif-dropdown" data-notif-dropdown>
               <div class="notif-dropdown__head"><strong>Notifications</strong><button class="btn btn--text btn--sm" data-notif-mark-all>Mark all read</button></div>
               <div class="notif-dropdown__list" data-notif-list></div>
             </div>
           </div>
-          <div class="user-menu"><button class="user-menu__btn"><span class="user-menu__avatar">M</span><span>Mama</span></button></div>
+          <div class="user-menu">
+            <button class="user-menu__btn" data-user-menu-toggle><span class="user-menu__avatar">M</span><span>Mama</span><span aria-hidden="true">&#9662;</span></button>
+            <div class="user-menu__dropdown" data-user-menu-dropdown role="menu">
+              <div class="user-menu__head"><strong>Mama Aminah</strong><small>admin@gmail.com</small></div>
+              <a class="user-menu__item" href="settings.html#admin"><span class="user-menu__item__icon">&#9881;</span><span>Account settings</span></a>
+              <a class="user-menu__item" href="../desktop/index.html"><span class="user-menu__item__icon">&#8682;</span><span>View public site</span></a>
+              <div class="user-menu__divider"></div>
+              <button type="button" class="user-menu__item user-menu__item--danger" data-user-menu-logout><span class="user-menu__item__icon">&#9211;</span><span>Sign out</span></button>
+            </div>
+          </div>
         </div>
       </header>
 
@@ -124,6 +133,7 @@
 
   <script src="js/data.js"></script>
   <script src="js/notifications.js"></script>
+  <script src="js/user-menu.js"></script>
   <script src="js/orders-table.js"></script>
   <script src="js/menu-crud.js"></script>
 </body>

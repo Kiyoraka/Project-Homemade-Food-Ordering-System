@@ -1,0 +1,47 @@
+<!--
+  Admin sidebar partial.
+  Copy-paste into each admin/*.html page (vanilla = no template engine).
+  Set the matching `is-active` class on the link for the current page.
+-->
+<aside class="admin-sidebar" aria-label="Admin navigation">
+  <div class="admin-sidebar__brand">
+    <span class="brand__mark">A</span>
+    <div>
+      <div class="admin-sidebar__title">Mama Aminah's</div>
+      <div class="admin-sidebar__subtitle">Admin</div>
+    </div>
+  </div>
+
+  <nav class="admin-nav">
+    <a class="admin-nav__link" data-nav="dashboard" href="dashboard.html">
+      <span class="admin-nav__icon" aria-hidden="true">&#9632;</span>
+      <span>Dashboard</span>
+    </a>
+    <a class="admin-nav__link" data-nav="orders" href="orders.html">
+      <span class="admin-nav__icon" aria-hidden="true">&#9783;</span>
+      <span>Orders</span>
+    </a>
+    <a class="admin-nav__link" data-nav="menu" href="menu.html">
+      <span class="admin-nav__icon" aria-hidden="true">&#9743;</span>
+      <span>Menu</span>
+    </a>
+    <div class="admin-nav__group">
+      <div class="admin-nav__group-label">Settings</div>
+      <a class="admin-nav__link admin-nav__link--child"
+         data-nav="settings-admin" href="settings-admin.html">
+        <span>Admin</span>
+      </a>
+      <a class="admin-nav__link admin-nav__link--child"
+         data-nav="settings-site" href="settings-site.html">
+        <span>Site</span>
+      </a>
+    </div>
+  </nav>
+
+  <div class="admin-sidebar__foot">
+    <a href="../desktop/index.html" class="admin-nav__link admin-nav__link--ghost">
+      <span>&larr;</span>
+      <span>View public site</span>
+    </a>
+  </div>
+</aside>

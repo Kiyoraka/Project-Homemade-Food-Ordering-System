@@ -1,76 +1,39 @@
 /* ============================================================
-   Mobile-app -- Phone Frame
-   Wraps each page in an iPhone-style frame (375x812) so the
-   mobile app aesthetic shows when viewed on desktop browser.
+   Mobile-app -- Layout
+   (Formerly phone-frame.css with mockup bezel + notch + status
+   bar; now a real mobile-web-app layout. Phone-frame mockup
+   styling removed since auto-route ensures only mobile-width
+   visitors land on these pages.)
    ============================================================ */
 
+/* App shell -- fills full viewport */
 .phone-frame {
-  width: var(--phone-w);
-  height: var(--phone-h);
-  background: var(--clr-cream);
+  width: 100%;
+  min-height: 100vh;
+  background-color: var(--clr-cream);
   background-image: var(--texture-paper-grain);
-  border-radius: var(--phone-radius);
-  overflow: hidden;
-  position: relative;
-  box-shadow:
-    0 0 0 8px #1F0E07,
-    0 0 0 10px #3A1F0F,
-    0 30px 80px rgba(0, 0, 0, 0.5);
   display: flex;
   flex-direction: column;
-}
-
-/* Notch */
-.phone-frame::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: var(--phone-notch-w);
-  height: var(--phone-notch-h);
-  background: #1F0E07;
-  border-radius: 0 0 var(--radius-md) var(--radius-md);
-  z-index: 10;
-}
-
-/* Status bar (mock) */
-.status-bar {
-  height: 36px;
-  padding: 8px var(--sp-5);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: 13px;
-  font-weight: var(--fw-semibold);
-  color: var(--clr-ink);
-  background: transparent;
   position: relative;
-  z-index: 5;
-  flex-shrink: 0;
 }
 
-.status-bar__time { font-feature-settings: var(--num-tabular); }
+/* Hide the legacy fake status bar -- real phones have their own.
+   Markup left in pages so legacy demo views still parse, but
+   never visible. */
+.status-bar { display: none; }
 
-.status-bar__icons {
-  display: flex;
-  gap: var(--sp-1);
-  font-size: 11px;
-  letter-spacing: var(--ls-tight);
-}
-
-/* App content area scrollable */
+/* Scrollable content area, leaves room for fixed bottom-tab nav */
 .phone-content {
   flex: 1;
   overflow-y: auto;
-  padding-bottom: calc(var(--bottom-tab-h) + var(--sp-2));
+  padding-bottom: calc(var(--bottom-tab-h) + var(--sp-3));
 }
 
 .phone-content--no-tab {
   padding-bottom: 0;
 }
 
-/* Page header (back button + title) */
+/* App header (back button + title) */
 .app-header {
   padding: var(--sp-3) var(--sp-4);
   border-bottom: 1px solid var(--clr-border);
@@ -100,9 +63,9 @@
   flex: 1;
 }
 
-/* Bottom tab bar */
+/* Bottom tab bar -- fixed to viewport bottom */
 .bottom-tab {
-  position: absolute;
+  position: fixed;
   bottom: 0;
   left: 0;
   right: 0;
@@ -112,6 +75,9 @@
   display: flex;
   z-index: var(--z-sticky);
   box-shadow: 0 -4px 16px rgba(168, 66, 26, 0.06);
+  /* Honor iPhone home-indicator safe area */
+  padding-bottom: env(safe-area-inset-bottom, 0);
+  height: calc(var(--bottom-tab-h) + env(safe-area-inset-bottom, 0));
 }
 
 .bottom-tab__item {
@@ -150,10 +116,19 @@
   letter-spacing: var(--ls-tight);
 }
 
-/* Multi-frame container for showing app screens side-by-side */
-.frame-row {
-  display: flex;
-  gap: var(--sp-7);
-  flex-wrap: wrap;
-  justify-content: center;
+/* Optional viewport cap so super-wide screens still see a phone-ish
+   width if user manages to land here (auto-route should redirect
+   them to desktop, but defensive cap if scripting blocked). */
+@media (min-width: 600px) {
+  .phone-frame {
+    max-width: 480px;
+    margin-inline: auto;
+    box-shadow: 0 0 60px rgba(168, 66, 26, 0.10);
+  }
+  .bottom-tab {
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    width: min(480px, 100%);
+  }
 }

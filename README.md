@@ -10,7 +10,14 @@ data ready to view in any browser.
 
 ## Quick start
 
-Open any of the three entry-point files directly in your browser:
+**Recommended**: open `index.html` at the project root — it's a
+launcher page with three cards linking to each set.
+
+```
+index.html    <- root launcher (start here)
+```
+
+Or jump straight to a specific set:
 
 | Set | Folder | Open this file | Purpose |
 |---|---|---|---|
@@ -31,6 +38,7 @@ npx serve .
 
 Then visit:
 
+- **Launcher** (recommended): <http://localhost:8000/>
 - Desktop: <http://localhost:8000/desktop/>
 - Mobile app: <http://localhost:8000/mobile-app/>
 - Admin: <http://localhost:8000/admin/dashboard.html>
@@ -87,6 +95,7 @@ The notification bell (top-right) shows mock notifications from
 
 ```
 .
+├── index.html                  root launcher — pick a set
 ├── README.md
 ├── .gitignore
 ├── shared/

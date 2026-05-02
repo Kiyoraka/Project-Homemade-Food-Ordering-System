@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mama Aminah's Kitchen — Project Launcher</title>
+  <meta name="description" content="Pick a view: desktop public site, mobile-app mockup, or admin dashboard." />
+  <link rel="stylesheet" href="shared/theme-tokens.css" />
+  <style>
+    body {
+      min-height: 100vh;
+      padding: var(--sp-7) var(--sp-5);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .launcher {
+      width: min(100%, 1100px);
+    }
+
+    .launcher__head {
+      text-align: center;
+      margin-bottom: var(--sp-7);
+    }
+
+    .launcher__brand {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--sp-3);
+      margin-bottom: var(--sp-3);
+    }
+
+    .launcher__mark {
+      width: 56px;
+      height: 56px;
+      border-radius: var(--radius-circle);
+      background:
+        radial-gradient(circle at 30% 30%, var(--clr-accent-amber), var(--clr-primary) 70%);
+      box-shadow: var(--shadow-md);
+      display: grid;
+      place-items: center;
+      color: var(--clr-card);
+      font-family: var(--font-display);
+      font-size: var(--fs-xl);
+      font-weight: var(--fw-bold);
+    }
+
+    .launcher__brand h1 {
+      font-family: var(--font-display);
+      font-size: var(--fs-2xl);
+      margin: 0;
+      text-align: left;
+    }
+
+    .launcher__brand .sub {
+      font-family: var(--font-accent);
+      color: var(--clr-primary-deep);
+      font-size: var(--fs-md);
+      display: block;
+    }
+
+    .launcher__lede {
+      color: var(--clr-ink-muted);
+      font-size: var(--fs-md);
+      max-width: 560px;
+      margin: var(--sp-3) auto 0;
+    }
+
+    .divider {
+      display: block;
+      width: 80px;
+      height: 4px;
+      margin: var(--sp-5) auto;
+      background: linear-gradient(90deg,
+        transparent, var(--clr-copper), var(--clr-accent-amber), var(--clr-copper), transparent);
+      border-radius: var(--radius-pill);
+      opacity: 0.7;
+    }
+
+    .launcher__grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: var(--sp-5);
+    }
+
+    .launch-card {
+      background: var(--clr-card);
+      border: 1px solid var(--clr-border);
+      border-radius: var(--radius-lg);
+      padding: var(--sp-6) var(--sp-5);
+      text-decoration: none;
+      color: var(--clr-ink);
+      transition: all var(--t-base);
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .launch-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--clr-primary);
+    }
+
+    .launch-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: var(--clr-primary);
+    }
+
+    .launch-card--desktop::before { background: linear-gradient(90deg, var(--clr-primary), var(--clr-accent-amber)); }
+    .launch-card--mobile::before  { background: linear-gradient(90deg, var(--clr-accent-amber), var(--clr-copper)); }
+    .launch-card--admin::before   { background: linear-gradient(90deg, var(--clr-copper), var(--clr-primary-deep)); }
+
+    .launch-card__icon {
+      width: 64px;
+      height: 64px;
+      border-radius: var(--radius-md);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-display);
+      font-size: var(--fs-2xl);
+      font-weight: var(--fw-bold);
+      color: var(--clr-card);
+      margin-bottom: var(--sp-4);
+    }
+
+    .launch-card--desktop .launch-card__icon {
+      background: linear-gradient(135deg, var(--clr-accent-amber), var(--clr-primary));
+    }
+    .launch-card--mobile .launch-card__icon {
+      background: linear-gradient(135deg, var(--clr-primary-soft), var(--clr-copper));
+    }
+    .launch-card--admin .launch-card__icon {
+      background: linear-gradient(135deg, var(--clr-copper), var(--clr-ink));
+    }
+
+    .launch-card__eyebrow {
+      font-size: var(--fs-xs);
+      text-transform: uppercase;
+      letter-spacing: var(--ls-wider);
+      color: var(--clr-soft-brown);
+      margin-bottom: var(--sp-1);
+    }
+
+    .launch-card h3 {
+      font-family: var(--font-display);
+      font-size: var(--fs-xl);
+      margin: 0 0 var(--sp-2);
+    }
+
+    .launch-card__desc {
+      color: var(--clr-ink-muted);
+      font-size: var(--fs-sm);
+      line-height: var(--lh-snug);
+      margin-bottom: var(--sp-4);
+      flex: 1;
+    }
+
+    .launch-card__cta {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--sp-2);
+      color: var(--clr-primary-deep);
+      font-weight: var(--fw-semibold);
+      font-size: var(--fs-sm);
+    }
+
+    .launch-card__entry {
+      font-size: var(--fs-xs);
+      color: var(--clr-soft-brown);
+      margin-top: var(--sp-2);
+      font-family: var(--font-mono);
+    }
+
+    .launcher__foot {
+      text-align: center;
+      margin-top: var(--sp-7);
+      padding-top: var(--sp-5);
+      border-top: 1px dashed var(--clr-border);
+      font-size: var(--fs-xs);
+      color: var(--clr-soft-brown);
+    }
+
+    .launcher__foot a {
+      color: var(--clr-primary-deep);
+      border-bottom: 1px dashed transparent;
+    }
+
+    .launcher__foot a:hover {
+      border-bottom-color: var(--clr-primary);
+    }
+  </style>
+</head>
+<body>
+
+<div class="launcher">
+
+  <div class="launcher__head">
+    <div class="launcher__brand">
+      <span class="launcher__mark">A</span>
+      <div>
+        <h1>Mama Aminah's Kitchen</h1>
+        <span class="sub">Made with love~</span>
+      </div>
+    </div>
+    <p class="launcher__lede">
+      Vanilla HTML/CSS/JS storefront for a single home cook. Three independent
+      page sets share one design system. Pick one to open.
+    </p>
+    <span class="divider"></span>
+  </div>
+
+  <div class="launcher__grid">
+
+    <a href="desktop/index.html" class="launch-card launch-card--desktop">
+      <div class="launch-card__icon">D</div>
+      <span class="launch-card__eyebrow">Public site</span>
+      <h3>Desktop</h3>
+      <p class="launch-card__desc">
+        Wide-canvas customer-facing site. Landing, about, menu with cart drawer,
+        and order tracking. Built for browser viewing on a desktop.
+      </p>
+      <span class="launch-card__cta">Open desktop site &rarr;</span>
+      <span class="launch-card__entry">desktop/index.html</span>
+    </a>
+
+    <a href="mobile-app/index.html" class="launch-card launch-card--mobile">
+      <div class="launch-card__icon">M</div>
+      <span class="launch-card__eyebrow">Native-app mockup</span>
+      <h3>Mobile App</h3>
+      <p class="launch-card__desc">
+        Phone-frame wrapped pages with bottom-tab nav, splash, onboarding,
+        and tabs for home, menu, cart, track, profile. Simulates a native app
+        in pure web.
+      </p>
+      <span class="launch-card__cta">Open mobile mockup &rarr;</span>
+      <span class="launch-card__entry">mobile-app/index.html</span>
+    </a>
+
+    <a href="admin/dashboard.html" class="launch-card launch-card--admin">
+      <div class="launch-card__icon">A</div>
+      <span class="launch-card__eyebrow">Operations tool</span>
+      <h3>Admin Dashboard</h3>
+      <p class="launch-card__desc">
+        For Mama: stats, order management with status pipeline, menu CRUD,
+        notification bell, and split admin/site settings. Desktop-focused
+        ops surface.
+      </p>
+      <span class="launch-card__cta">Open admin dashboard &rarr;</span>
+      <span class="launch-card__entry">admin/dashboard.html</span>
+    </a>
+
+  </div>
+
+  <div class="launcher__foot">
+    <p>
+      Vanilla HTML / CSS / JS &middot; No build step &middot; No backend &middot;
+      <a href="README.md">Project README</a>
+    </p>
+    <p style="margin-top:8px">
+      Made for <strong>TNEX Malaysia Sdn Bhd</strong> &middot; Theme: orange terracotta + cream + walnut
+    </p>
+  </div>
+
+</div>
+
+</body>
+</html>

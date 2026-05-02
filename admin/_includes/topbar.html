@@ -1,0 +1,36 @@
+<!--
+  Admin topbar partial.
+  Copy-paste into each admin/*.html page (vanilla = no template engine).
+-->
+<header class="admin-topbar">
+  <div class="admin-topbar__title">
+    <h1 data-page-title>Dashboard</h1>
+    <span class="text-muted" data-page-sub>Saturday, May 2 - 12 orders today</span>
+  </div>
+
+  <div class="admin-topbar__actions">
+    <!-- Notification bell -->
+    <div class="notif-wrap">
+      <button class="notif-btn" data-notif-toggle aria-label="Notifications">
+        <span class="notif-btn__icon" aria-hidden="true">&#9888;</span>
+        <span class="notif-btn__count" data-notif-count>0</span>
+      </button>
+      <div class="notif-dropdown" data-notif-dropdown role="menu" aria-hidden="true">
+        <div class="notif-dropdown__head">
+          <strong>Notifications</strong>
+          <button class="btn btn--text btn--sm" data-notif-mark-all>Mark all read</button>
+        </div>
+        <div class="notif-dropdown__list" data-notif-list></div>
+      </div>
+    </div>
+
+    <!-- User menu -->
+    <div class="user-menu">
+      <button class="user-menu__btn">
+        <span class="user-menu__avatar">M</span>
+        <span>Mama</span>
+        <span aria-hidden="true">&#9662;</span>
+      </button>
+    </div>
+  </div>
+</header>

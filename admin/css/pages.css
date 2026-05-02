@@ -1,0 +1,251 @@
+/* ============================================================
+   Admin -- Page-specific styles
+   Dashboard grid, orders, menu CRUD, settings forms.
+   ============================================================ */
+
+/* ============================================================
+   DASHBOARD
+   ============================================================ */
+.dash-recent-orders .data-table__row { padding: var(--sp-3) var(--sp-4); }
+
+.dash-orders-condensed {
+  display: grid;
+  grid-template-columns: 80px 1fr 70px 100px 80px;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-3) var(--sp-4);
+  border-bottom: 1px solid var(--clr-border);
+  font-size: var(--fs-sm);
+}
+
+.dash-orders-condensed:last-child { border-bottom: none; }
+.dash-orders-condensed:hover { background: var(--clr-surface-soft); cursor: pointer; }
+
+.dash-time {
+  font-size: var(--fs-xs);
+  color: var(--clr-soft-brown);
+  font-feature-settings: var(--num-tabular);
+}
+
+/* ============================================================
+   ORDERS PAGE
+   ============================================================ */
+.orders-toolbar {
+  display: flex;
+  gap: var(--sp-3);
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: var(--sp-4);
+}
+
+.orders-toolbar__filters {
+  display: flex;
+  gap: var(--sp-2);
+  flex: 1;
+  min-width: 240px;
+}
+
+.orders-toolbar__search {
+  flex: 1;
+  min-width: 200px;
+}
+
+.orders-toolbar__search input {
+  width: 100%;
+  padding: var(--sp-2) var(--sp-3);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-pill);
+  background: var(--clr-card);
+  font-size: var(--fs-sm);
+}
+
+/* Order detail drawer styles */
+.order-items-list {
+  margin-top: var(--sp-2);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+.order-item {
+  display: flex;
+  justify-content: space-between;
+  padding: var(--sp-2) var(--sp-3);
+  background: var(--clr-cream);
+  border-radius: var(--radius-sm);
+  font-size: var(--fs-sm);
+}
+
+.order-item__qty {
+  color: var(--clr-soft-brown);
+  font-feature-settings: var(--num-tabular);
+}
+
+/* ============================================================
+   MENU PAGE (admin CRUD)
+   ============================================================ */
+.menu-toolbar {
+  display: flex;
+  gap: var(--sp-3);
+  align-items: center;
+  margin-bottom: var(--sp-4);
+}
+
+.menu-cell-img {
+  width: 48px;
+  height: 36px;
+  border-radius: var(--radius-xs);
+  background: linear-gradient(135deg, var(--clr-primary-soft), var(--clr-accent-amber));
+}
+
+.menu-cell-actions {
+  display: flex;
+  gap: var(--sp-1);
+}
+
+/* Tag chip in menu rows */
+.tag-chip {
+  display: inline-block;
+  font-size: 10px;
+  padding: 2px var(--sp-2);
+  border-radius: var(--radius-pill);
+  background: var(--clr-surface-soft);
+  color: var(--clr-soft-brown);
+  margin-right: 2px;
+}
+
+/* ============================================================
+   SETTINGS PAGES
+   ============================================================ */
+.settings-card {
+  background: var(--clr-card);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-md);
+  padding: var(--sp-5);
+  margin-bottom: var(--sp-4);
+  box-shadow: var(--shadow-sm);
+}
+
+.settings-card__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: var(--sp-3);
+  padding-bottom: var(--sp-3);
+  border-bottom: 1px dashed var(--clr-border);
+}
+
+.settings-card__head h3 {
+  font-family: var(--font-display);
+  font-size: var(--fs-md);
+  margin: 0;
+}
+
+.settings-card__head p {
+  margin: 0;
+  color: var(--clr-soft-brown);
+  font-size: var(--fs-xs);
+}
+
+.settings-card__actions {
+  display: flex;
+  gap: var(--sp-2);
+  justify-content: flex-end;
+  margin-top: var(--sp-3);
+  padding-top: var(--sp-3);
+  border-top: 1px dashed var(--clr-border);
+}
+
+/* Day-of-week pill toggle */
+.day-pills {
+  display: flex;
+  gap: var(--sp-1);
+  flex-wrap: wrap;
+}
+
+.day-pill {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  background: var(--clr-card);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-circle);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semibold);
+  cursor: pointer;
+  transition: all var(--t-base);
+}
+
+.day-pill.is-on {
+  background: var(--clr-primary);
+  color: var(--clr-card);
+  border-color: var(--clr-primary);
+}
+
+/* Zone list (delivery zones) */
+.zone-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 var(--sp-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+.zone-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--sp-2) var(--sp-3);
+  background: var(--clr-cream);
+  border-radius: var(--radius-sm);
+  font-size: var(--fs-sm);
+}
+
+/* Staff list (admin settings) */
+.staff-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 var(--sp-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+}
+
+.staff-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--sp-2) var(--sp-3);
+  border-bottom: 1px dashed var(--clr-border);
+  font-size: var(--fs-sm);
+}
+
+.staff-list li:last-child { border-bottom: none; }
+
+.staff-list .staff-role {
+  color: var(--clr-soft-brown);
+  font-size: var(--fs-xs);
+  margin-left: var(--sp-2);
+  text-transform: uppercase;
+  letter-spacing: var(--ls-wide);
+}
+
+/* Notification preferences (checkbox list) */
+.pref-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.pref-list li {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-2) 0;
+  border-bottom: 1px dashed var(--clr-border);
+  font-size: var(--fs-sm);
+}
+
+.pref-list li:last-child { border-bottom: none; }

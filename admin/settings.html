@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Settings — Mama Aminah's Admin</title>
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+</head>
+<body>
+  <div class="admin-app">
+    <aside class="admin-sidebar">
+      <div class="admin-sidebar__brand">
+        <span class="brand__mark">A</span>
+        <div>
+          <div class="admin-sidebar__title">Mama Aminah's</div>
+          <div class="admin-sidebar__subtitle">Admin</div>
+        </div>
+      </div>
+      <nav class="admin-nav">
+        <a class="admin-nav__link" href="dashboard.html"><span class="admin-nav__icon">&#9632;</span><span>Dashboard</span></a>
+        <a class="admin-nav__link" href="orders.html"><span class="admin-nav__icon">&#9783;</span><span>Orders</span></a>
+        <a class="admin-nav__link" href="menu.html"><span class="admin-nav__icon">&#9743;</span><span>Menu</span></a>
+        <a class="admin-nav__link is-active" href="settings.html"><span class="admin-nav__icon">&#9881;</span><span>Settings</span></a>
+      </nav>
+      <div class="admin-sidebar__foot">
+        <a href="../desktop/index.html" class="admin-nav__link admin-nav__link--ghost"><span>&larr;</span><span>View public site</span></a>
+      </div>
+    </aside>
+
+    <div>
+      <header class="admin-topbar">
+        <div class="admin-topbar__title">
+          <h1>Settings</h1>
+          <span class="text-muted">Account, staff, site, hours, delivery, notifications</span>
+        </div>
+        <div class="admin-topbar__actions">
+          <div class="notif-wrap">
+            <button class="notif-btn" data-notif-toggle><span>&#9888;</span><span class="notif-btn__count" data-notif-count>0</span></button>
+            <div class="notif-dropdown" data-notif-dropdown>
+              <div class="notif-dropdown__head"><strong>Notifications</strong><button class="btn btn--text btn--sm" data-notif-mark-all>Mark all read</button></div>
+              <div class="notif-dropdown__list" data-notif-list></div>
+            </div>
+          </div>
+          <div class="user-menu"><button class="user-menu__btn"><span class="user-menu__avatar">M</span><span>Mama</span></button></div>
+        </div>
+      </header>
+
+      <main class="admin-main">
+        <!-- Tabs -->
+        <div class="settings-tabs">
+          <button type="button" class="settings-tab is-active" data-settings-tab="admin">Admin</button>
+          <button type="button" class="settings-tab" data-settings-tab="site">Site</button>
+        </div>
+
+        <div style="max-width:760px">
+
+          <!-- ADMIN TAB -->
+          <div class="settings-panel is-active" data-settings-panel="admin">
+            <!-- Account -->
+            <form class="settings-card" data-form-account>
+              <div class="settings-card__head">
+                <div>
+                  <h3>Account profile</h3>
+                  <p>Your login identity and contact info.</p>
+                </div>
+              </div>
+              <div class="form-field">
+                <label>Username</label>
+                <input type="text" name="username" />
+              </div>
+              <div class="form-row">
+                <div class="form-field">
+                  <label>Email</label>
+                  <input type="email" name="email" />
+                </div>
+                <div class="form-field">
+                  <label>Phone</label>
+                  <input type="tel" name="phone" />
+                </div>
+              </div>
+              <div class="settings-card__actions">
+                <button type="submit" class="btn btn--primary">Save profile</button>
+              </div>
+            </form>
+
+            <!-- Password -->
+            <form class="settings-card" data-form-password>
+              <div class="settings-card__head">
+                <div>
+                  <h3>Password</h3>
+                  <p>Change your admin password (mock — not actually verified).</p>
+                </div>
+              </div>
+              <div class="form-field">
+                <label>Current password</label>
+                <input type="password" name="current" autocomplete="current-password" />
+              </div>
+              <div class="form-row">
+                <div class="form-field">
+                  <label>New password</label>
+                  <input type="password" name="next" autocomplete="new-password" />
+                </div>
+                <div class="form-field">
+                  <label>Confirm new password</label>
+                  <input type="password" name="confirm" autocomplete="new-password" />
+                </div>
+              </div>
+              <div class="settings-card__actions">
+                <button type="submit" class="btn btn--primary">Change password</button>
+              </div>
+            </form>
+
+            <!-- Staff -->
+            <div class="settings-card">
+              <div class="settings-card__head">
+                <div>
+                  <h3>Staff users</h3>
+                  <p>Delivery and kitchen helpers who can mark orders.</p>
+                </div>
+                <button class="btn btn--ghost btn--sm" data-staff-add>+ Add staff</button>
+              </div>
+              <ul class="staff-list" data-staff-list></ul>
+            </div>
+          </div>
+
+          <!-- SITE TAB -->
+          <div class="settings-panel" data-settings-panel="site">
+            <!-- Bio -->
+            <form class="settings-card" data-form-bio>
+              <div class="settings-card__head">
+                <div>
+                  <h3>Cook bio &amp; tagline</h3>
+                  <p>What customers see on the public site.</p>
+                </div>
+              </div>
+              <div class="form-field">
+                <label>Tagline</label>
+                <input type="text" name="tagline" />
+              </div>
+              <div class="form-field">
+                <label>Bio</label>
+                <textarea name="bio" rows="4"></textarea>
+              </div>
+              <div class="settings-card__actions">
+                <button type="submit" class="btn btn--primary">Save bio</button>
+              </div>
+            </form>
+
+            <!-- Hours -->
+            <form class="settings-card" data-form-hours>
+              <div class="settings-card__head">
+                <div>
+                  <h3>Operating hours</h3>
+                  <p>When customers can place orders.</p>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-field">
+                  <label>Open</label>
+                  <input type="time" name="open" />
+                </div>
+                <div class="form-field">
+                  <label>Close</label>
+                  <input type="time" name="close" />
+                </div>
+              </div>
+              <div class="form-field">
+                <label>Days open</label>
+                <div class="day-pills" data-day-pills></div>
+              </div>
+              <div class="settings-card__actions">
+                <button type="submit" class="btn btn--primary">Save hours</button>
+              </div>
+            </form>
+
+            <!-- Delivery zones -->
+            <div class="settings-card">
+              <div class="settings-card__head">
+                <div>
+                  <h3>Delivery zones</h3>
+                  <p>Areas where Mama can deliver. Flat fee RM 5.00.</p>
+                </div>
+                <button class="btn btn--ghost btn--sm" data-zone-add>+ Add zone</button>
+              </div>
+              <ul class="zone-list" data-zone-list></ul>
+            </div>
+
+            <!-- Notifications -->
+            <div class="settings-card">
+              <div class="settings-card__head">
+                <div>
+                  <h3>Notification preferences</h3>
+                  <p>Which alerts Mama wants to receive.</p>
+                </div>
+              </div>
+              <ul class="pref-list" data-pref-list></ul>
+            </div>
+          </div>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/notifications.js"></script>
+  <script src="js/orders-table.js"></script>
+  <script src="js/settings.js"></script>
+  <script>
+    // Tab switching with URL hash support (#admin or #site)
+    (function () {
+      function activate(tabId) {
+        document.querySelectorAll("[data-settings-tab]").forEach(function (btn) {
+          btn.classList.toggle("is-active", btn.dataset.settingsTab === tabId);
+        });
+        document.querySelectorAll("[data-settings-panel]").forEach(function (panel) {
+          panel.classList.toggle("is-active", panel.dataset.settingsPanel === tabId);
+        });
+        if (window.history.replaceState) {
+          window.history.replaceState(null, "", "#" + tabId);
+        }
+      }
+
+      document.querySelectorAll("[data-settings-tab]").forEach(function (btn) {
+        btn.addEventListener("click", function () { activate(btn.dataset.settingsTab); });
+      });
+
+      // Initial tab from hash, default to admin
+      var hash = (window.location.hash || "").replace("#", "");
+      if (hash === "site" || hash === "admin") {
+        activate(hash);
+      }
+    })();
+  </script>
+</body>
+</html>

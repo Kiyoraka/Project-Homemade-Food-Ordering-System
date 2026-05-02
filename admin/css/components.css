@@ -430,6 +430,43 @@
 .status-pill--cancelled  { background: var(--clr-alert-soft); color: var(--clr-alert); }
 
 /* ============================================================
+   SETTINGS TABS
+   ============================================================ */
+.settings-tabs {
+  display: flex;
+  gap: var(--sp-1);
+  border-bottom: 1px solid var(--clr-border);
+  margin-bottom: var(--sp-5);
+}
+
+.settings-tab {
+  background: transparent;
+  border: none;
+  padding: var(--sp-3) var(--sp-5);
+  font-family: var(--font-body);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  color: var(--clr-soft-brown);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  transition: color var(--t-base), border-color var(--t-base);
+}
+
+.settings-tab:hover {
+  color: var(--clr-primary-deep);
+}
+
+.settings-tab.is-active {
+  color: var(--clr-primary-deep);
+  border-bottom-color: var(--clr-primary);
+  font-weight: var(--fw-semibold);
+}
+
+.settings-panel { display: none; }
+.settings-panel.is-active { display: block; }
+
+/* ============================================================
    ALERT BLOCK (used on dashboard)
    ============================================================ */
 .alert-block {

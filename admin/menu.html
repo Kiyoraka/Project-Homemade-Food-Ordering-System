@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Menu — Mama Aminah's Admin</title>
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+</head>
+<body>
+  <div class="admin-app">
+    <aside class="admin-sidebar">
+      <div class="admin-sidebar__brand">
+        <span class="brand__mark">A</span>
+        <div>
+          <div class="admin-sidebar__title">Mama Aminah's</div>
+          <div class="admin-sidebar__subtitle">Admin</div>
+        </div>
+      </div>
+      <nav class="admin-nav">
+        <a class="admin-nav__link" href="dashboard.html"><span class="admin-nav__icon">&#9632;</span><span>Dashboard</span></a>
+        <a class="admin-nav__link" href="orders.html"><span class="admin-nav__icon">&#9783;</span><span>Orders</span></a>
+        <a class="admin-nav__link is-active" href="menu.html"><span class="admin-nav__icon">&#9743;</span><span>Menu</span></a>
+        <div class="admin-nav__group">
+          <div class="admin-nav__group-label">Settings</div>
+          <a class="admin-nav__link admin-nav__link--child" href="settings-admin.html"><span>Admin</span></a>
+          <a class="admin-nav__link admin-nav__link--child" href="settings-site.html"><span>Site</span></a>
+        </div>
+      </nav>
+      <div class="admin-sidebar__foot">
+        <a href="../desktop/index.html" class="admin-nav__link admin-nav__link--ghost"><span>&larr;</span><span>View public site</span></a>
+      </div>
+    </aside>
+
+    <div>
+      <header class="admin-topbar">
+        <div class="admin-topbar__title">
+          <h1>Menu Management</h1>
+          <span class="text-muted">12 dishes - 1 sold out, 2 low stock</span>
+        </div>
+        <div class="admin-topbar__actions">
+          <div class="notif-wrap">
+            <button class="notif-btn" data-notif-toggle><span>&#9888;</span><span class="notif-btn__count" data-notif-count>0</span></button>
+            <div class="notif-dropdown" data-notif-dropdown>
+              <div class="notif-dropdown__head"><strong>Notifications</strong><button class="btn btn--text btn--sm" data-notif-mark-all>Mark all read</button></div>
+              <div class="notif-dropdown__list" data-notif-list></div>
+            </div>
+          </div>
+          <div class="user-menu"><button class="user-menu__btn"><span class="user-menu__avatar">M</span><span>Mama</span></button></div>
+        </div>
+      </header>
+
+      <main class="admin-main">
+        <section class="admin-section">
+          <div class="menu-toolbar">
+            <button class="btn btn--primary" data-menu-add>+ Add Item</button>
+          </div>
+
+          <div class="data-table data-table--menu">
+            <div class="data-table__head">
+              <div></div><div>Name</div><div>Category</div><div>Price</div><div>Stock</div><div>Available</div><div></div>
+            </div>
+            <div data-menu-table-body></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Menu CRUD modal -->
+  <div class="modal-backdrop" data-menu-modal-backdrop>
+    <div class="modal">
+      <div class="modal__head">
+        <h3 data-menu-modal-title>Add Menu Item</h3>
+      </div>
+      <form class="modal__body" data-menu-form autocomplete="off">
+        <div class="form-field">
+          <label>Name</label>
+          <input type="text" name="name" required />
+        </div>
+        <div class="form-row">
+          <div class="form-field">
+            <label>Category</label>
+            <select name="category">
+              <option value="mains">Mains</option>
+              <option value="sides">Sides</option>
+              <option value="sambals">Sambals</option>
+              <option value="desserts">Desserts</option>
+              <option value="drinks">Drinks</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label>Price (RM)</label>
+            <input type="number" name="price" step="0.50" min="0" />
+          </div>
+          <div class="form-field">
+            <label>Stock</label>
+            <input type="number" name="stock" min="0" />
+          </div>
+        </div>
+        <div class="form-field">
+          <label>Tags (comma-separated)</label>
+          <input type="text" name="tags" placeholder="e.g. halal, spicy, signature" />
+        </div>
+        <div class="form-field">
+          <label class="toggle">
+            <input type="checkbox" name="available" />
+            <span class="toggle__track"></span>
+            <span style="margin-left:8px">Available for ordering</span>
+          </label>
+        </div>
+        <div class="modal__foot">
+          <button type="button" class="btn btn--ghost" data-menu-modal-close>Cancel</button>
+          <button type="submit" class="btn btn--primary">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/notifications.js"></script>
+  <script src="js/orders-table.js"></script>
+  <script src="js/menu-crud.js"></script>
+</body>
+</html>

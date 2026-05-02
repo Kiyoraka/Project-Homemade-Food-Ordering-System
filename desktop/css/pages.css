@@ -126,9 +126,15 @@
 
 .about-gallery {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: var(--sp-4);
-  margin-block: var(--sp-6);
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--sp-5);
+  margin-block: var(--sp-7);
+  max-width: 720px;
+  margin-inline: auto;
+}
+
+@media (max-width: 600px) {
+  .about-gallery { grid-template-columns: 1fr; }
 }
 
 .about-gallery__tile {

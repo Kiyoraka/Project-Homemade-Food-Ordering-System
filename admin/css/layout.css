@@ -368,6 +368,28 @@
 
   /* Drawer becomes near-full-screen on mobile */
   .drawer { width: 100%; }
+
+  /* Notification dropdown becomes a full-width sheet anchored to viewport
+     so it stops clipping off the left edge on narrow phones */
+  .notif-dropdown {
+    position: fixed !important;
+    top: 64px !important;
+    left: 8px !important;
+    right: 8px !important;
+    width: auto !important;
+    max-width: calc(100vw - 16px) !important;
+    max-height: 70vh;
+  }
+
+  /* Same treatment for the user-menu dropdown so it does not run off-screen */
+  .user-menu__dropdown {
+    position: fixed !important;
+    top: 64px !important;
+    left: auto !important;
+    right: 8px !important;
+    width: calc(100vw - 16px);
+    max-width: 320px;
+  }
 }
 
 /* Hide bottom-tab on desktop */

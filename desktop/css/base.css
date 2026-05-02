@@ -5,11 +5,24 @@
 
 @import url('../../shared/theme-tokens.css');
 
-/* ---- Body baseline (desktop) ---- */
+/* ---- Body baseline (desktop) ----
+   Sticky footer pattern: body is a flex column at full viewport height,
+   main fills remaining space so the footer always anchors at viewport
+   bottom even on short pages. */
 body {
   min-height: 100vh;
   font-size: var(--fs-base);
   line-height: var(--lh-normal);
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1 0 auto;
+}
+
+.site-footer {
+  flex-shrink: 0;
 }
 
 /* ---- Headings (desktop scale) ---- */

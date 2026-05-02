@@ -1,0 +1,34 @@
+/* ============================================================
+   Admin -- Base
+   Imports theme tokens and tunes typography for dense ops UI.
+   ============================================================ */
+
+@import url('../../shared/theme-tokens.css');
+
+body {
+  font-size: var(--fs-sm);
+  line-height: var(--lh-normal);
+  background-color: var(--clr-cream);
+  color: var(--clr-ink);
+}
+
+/* Admin uses tighter heading scale than public site -- it's a tool, not a brochure */
+h1 { font-size: var(--fs-2xl); margin: 0; }
+h2 { font-size: var(--fs-xl); }
+h3 { font-size: var(--fs-lg); }
+h4 { font-size: var(--fs-md); }
+
+/* Section padding rhythm tighter for ops density */
+section { padding-block: var(--sp-5); }
+
+/* Admin doesn't need paper-grain overlay (cleaner for data work) */
+body { background-image: none; }
+
+img { max-width: 100%; }
+
+/* Hidden utility */
+.hidden { display: none !important; }
+
+/* Helper: positive/negative trend coloring */
+.trend-up   { color: var(--clr-success); }
+.trend-down { color: var(--clr-alert); }

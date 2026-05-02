@@ -5,12 +5,12 @@
 
 /* ---- Containers ---- */
 .container {
-  width: min(100% - var(--sp-6), var(--max-w-container));
+  width: min(100% - var(--sp-7), var(--max-w-container));
   margin-inline: auto;
 }
 
 .container-narrow {
-  width: min(100% - var(--sp-6), var(--max-w-narrow));
+  width: min(100% - var(--sp-7), var(--max-w-narrow));
   margin-inline: auto;
 }
 

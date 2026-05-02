@@ -19,9 +19,16 @@
   </div>
 
   <div class="phone-content">
-    <header class="app-header">
-      <button class="app-header__back" onclick="history.back()">&lsaquo;</button>
-      <div class="app-header__title">Today's Menu</div>
+    <header class="m-topbar">
+      <div class="m-topbar__left">
+        <button class="m-topbar__back" onclick="history.back()">&lsaquo;</button>
+      </div>
+      <div class="m-topbar__center">
+        <span class="m-topbar__title">Today's Menu</span>
+      </div>
+      <div class="m-topbar__right">
+        <button class="admin-login-trigger" data-admin-login>Admin</button>
+      </div>
     </header>
 
     <!-- Filter chips (horizontal scroll) -->
@@ -37,6 +44,7 @@
 <script src="js/data.js"></script>
 <script src="js/tab-nav.js"></script>
 <script src="js/cart.js"></script>
+<script src="../shared/admin-login.js"></script>
 <script>
 let activeCat = "all";
 

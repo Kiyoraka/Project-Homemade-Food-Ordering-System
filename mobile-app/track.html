@@ -24,27 +24,43 @@
       <div class="app-header__title">Track Order</div>
     </header>
 
-    <!-- Active order timeline -->
-    <div id="active-order"></div>
+    <!-- Lookup form -->
+    <form id="lookup-form" style="padding:16px">
+      <p style="font-size:13px;color:var(--clr-soft-brown);margin:0 0 12px">
+        Enter your phone number or order ID to find your order.
+      </p>
+      <input type="text"
+             id="lookup-input"
+             placeholder="+60 12-345 6789 or 1042"
+             style="width:100%;padding:12px 16px;border:1px solid var(--clr-border);border-radius:999px;font-size:14px;font-family:var(--font-body);margin-bottom:12px"
+             autocomplete="tel" />
+      <button type="submit" class="btn btn--primary btn--block">Find my order</button>
+      <p style="font-size:11px;color:var(--clr-soft-brown);margin-top:8px;text-align:center;font-family:ui-monospace,monospace">
+        Demo: try 1042 or +60 12-345 6789
+      </p>
+    </form>
 
-    <!-- ETA card -->
-    <div class="eta-card" id="eta-card"></div>
+    <!-- Result area (hidden initially) -->
+    <div id="result-area" class="hidden">
+      <div id="active-order"></div>
+      <div class="eta-card" id="eta-card"></div>
+      <div class="m-summary" id="summary"></div>
 
-    <!-- Order summary -->
-    <div class="m-summary" id="summary"></div>
+      <div style="padding:0 16px 24px">
+        <a href="tel:+60123456789" class="btn btn--ghost btn--block">Call Mama</a>
+      </div>
 
-    <!-- Call CTA -->
-    <div style="padding:0 16px 24px">
-      <a href="tel:+60123456789" class="btn btn--ghost btn--block">
-        Call Mama
-      </a>
+      <div class="m-section-head">
+        <h3>Past orders</h3>
+      </div>
+      <div id="history" style="padding:0 16px 24px"></div>
     </div>
 
-    <!-- Order history -->
-    <div class="m-section-head">
-      <h3>Past orders</h3>
+    <!-- Empty state when no match -->
+    <div id="empty-state" class="hidden" style="padding:48px 24px;text-align:center;color:var(--clr-soft-brown)">
+      <p style="margin:0 0 8px">No order found.</p>
+      <p style="font-size:12px;margin:0">Double-check your phone number or order ID.</p>
     </div>
-    <div id="history" style="padding:0 16px 24px"></div>
   </div>
 
   <nav class="bottom-tab" data-bottom-tab></nav>
@@ -56,15 +72,35 @@
 <script>
 const STATUS_FLOW = ["received", "cooking", "ready", "out", "delivered"];
 
-document.addEventListener("DOMContentLoaded", () => {
-  // Active order timeline
-  const active = ACTIVE_ORDER;
-  const currentIdx = STATUS_FLOW.indexOf(active.status);
+function findByQuery(q) {
+  if (!q) return null;
+  q = q.trim();
+  if (!q) return null;
+
+  // Try numeric order ID first
+  if (/^\d+$/.test(q)) {
+    var id = parseInt(q, 10);
+    if (id === ACTIVE_ORDER.id) return ACTIVE_ORDER;
+    var hist = ORDER_HISTORY.find(h => h.id === id);
+    if (hist) return null; // history orders not lookup-able for full detail in mockup
+    return null;
+  }
+
+  // Else assume phone number
+  var nq = normalizePhone(q);
+  if (nq && nq.length >= 6) {
+    if (normalizePhone(ACTIVE_ORDER.customer.phone) === nq) return ACTIVE_ORDER;
+  }
+  return null;
+}
+
+function renderOrder(order) {
+  const currentIdx = STATUS_FLOW.indexOf(order.status);
 
   document.getElementById("active-order").innerHTML = `
     <div style="padding:16px 16px 0">
       <p style="font-size:12px;color:var(--clr-soft-brown);margin:0">Active order</p>
-      <h2 style="font-family:var(--font-display);margin:4px 0 0">#${active.id}</h2>
+      <h2 style="font-family:var(--font-display);margin:4px 0 0">#${order.id}</h2>
     </div>
     <div class="m-timeline">
       ${STATUS_FLOW.map((s, i) => {
@@ -77,15 +113,13 @@ document.addEventListener("DOMContentLoaded", () => {
     </div>
   `;
 
-  // ETA card
   document.getElementById("eta-card").innerHTML = `
     <div class="eta-card__label">Estimated arrival</div>
-    <div class="eta-card__time">${active.etaMinutes} min</div>
+    <div class="eta-card__time">${order.etaMinutes} min</div>
     <div class="eta-card__sub">Cooking now &middot; Mama is preparing your order</div>
   `;
 
-  // Summary
-  const lines = active.items.map(line => {
+  const lines = order.items.map(line => {
     const item = getMenuItem(line.menuId);
     return `<div class="m-summary__row">
       <span>${item?.name ?? line.menuId} <span style="color:var(--clr-soft-brown)">x${line.qty}</span></span>
@@ -95,11 +129,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
   document.getElementById("summary").innerHTML = `
     ${lines}
-    <div class="m-summary__row"><span>Delivery</span><span>${formatPrice(active.deliveryFee)}</span></div>
-    <div class="m-summary__row"><span>Total</span><span>${formatPrice(active.total)}</span></div>
+    <div class="m-summary__row"><span>Delivery</span><span>${formatPrice(order.deliveryFee)}</span></div>
+    <div class="m-summary__row"><span>Total</span><span>${formatPrice(order.total)}</span></div>
   `;
 
-  // History
   document.getElementById("history").innerHTML = ORDER_HISTORY.map(o => `
     <div style="padding:12px 16px;background:var(--clr-card);border:1px solid var(--clr-border);border-radius:12px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;font-size:14px">
       <div>
@@ -109,6 +142,36 @@ document.addEventListener("DOMContentLoaded", () => {
       <div style="font-weight:bold;color:var(--clr-primary-deep)">${formatPrice(o.total)}</div>
     </div>
   `).join("");
+}
+
+function showResult(order) {
+  document.getElementById("lookup-form").classList.add("hidden");
+  document.getElementById("empty-state").classList.add("hidden");
+  document.getElementById("result-area").classList.remove("hidden");
+  renderOrder(order);
+}
+
+function showEmpty() {
+  document.getElementById("result-area").classList.add("hidden");
+  document.getElementById("empty-state").classList.remove("hidden");
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  document.getElementById("lookup-form").addEventListener("submit", e => {
+    e.preventDefault();
+    const q = document.getElementById("lookup-input").value;
+    const order = findByQuery(q);
+    if (order) {
+      showResult(order);
+    } else {
+      showEmpty();
+      // Re-show form after a moment so user can retry
+      setTimeout(() => {
+        document.getElementById("empty-state").classList.add("hidden");
+        document.getElementById("lookup-form").classList.remove("hidden");
+      }, 2200);
+    }
+  });
 });
 </script>
 </body>

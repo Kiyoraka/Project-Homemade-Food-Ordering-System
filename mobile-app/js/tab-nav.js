@@ -5,11 +5,10 @@
    ============================================================ */
 
 const TABS = [
-  { id: "home",    href: "home.html",    icon: "&#9750;", label: "Home"   },
-  { id: "menu",    href: "menu.html",    icon: "&#9743;", label: "Menu"   },
-  { id: "cart",    href: "cart.html",    icon: "&#9913;", label: "Cart"   },
-  { id: "track",   href: "track.html",   icon: "&#9783;", label: "Track"  },
-  { id: "profile", href: "profile.html", icon: "&#9794;", label: "Me"     }
+  { id: "home",  href: "home.html",  icon: "&#9750;", label: "Home"  },
+  { id: "menu",  href: "menu.html",  icon: "&#9743;", label: "Menu"  },
+  { id: "cart",  href: "cart.html",  icon: "&#9913;", label: "Cart"  },
+  { id: "track", href: "track.html", icon: "&#9783;", label: "Track" }
 ];
 
 function renderBottomTab(targetSelector, activeId) {

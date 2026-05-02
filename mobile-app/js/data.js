@@ -52,11 +52,13 @@ const MENU = [
 
 const REORDER = ["m04", "m05", "m10"];  // last-week favourites
 
-/* Active mock order shown in track tab */
+/* Active mock order shown in track tab.
+   Customer phone enables guest-tracking-by-phone. */
 const ACTIVE_ORDER = {
   id: 1042,
   status: "cooking",
   etaMinutes: 25,
+  customer: { name: "Guest", phone: "+60 12-345 6789" },
   items: [
     { menuId: "m01", qty: 2 },
     { menuId: "m05", qty: 2 }
@@ -67,10 +69,15 @@ const ACTIVE_ORDER = {
 };
 
 const ORDER_HISTORY = [
-  { id: 1037, date: "2 days ago", total: 24, items: 3, status: "delivered" },
-  { id: 1024, date: "1 week ago", total: 18, items: 1, status: "delivered" },
-  { id: 1018, date: "2 weeks ago", total: 31, items: 4, status: "delivered" }
+  { id: 1037, date: "2 days ago",  total: 24, items: 3, status: "delivered", phone: "+60 12-345 6789" },
+  { id: 1024, date: "1 week ago",  total: 18, items: 1, status: "delivered", phone: "+60 12-345 6789" },
+  { id: 1018, date: "2 weeks ago", total: 31, items: 4, status: "delivered", phone: "+60 12-345 6789" }
 ];
+
+/* Normalize phone for matching: strip spaces, dashes, parens, leading + */
+function normalizePhone(p) {
+  return String(p || "").replace(/[\s\-()+]/g, "");
+}
 
 /* Helpers */
 function getMenuItem(id) { return MENU.find(i => i.id === id); }

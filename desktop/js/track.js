@@ -33,6 +33,10 @@ const DEMO_ORDERS = {
 };
 
 /* ---------- Lookup ---------- */
+function normalizePhone(p) {
+  return String(p || "").replace(/[\s\-()+]/g, "");
+}
+
 function findOrder(orderId) {
   // Try localStorage first (real customer order from checkout)
   const fromLocal = localStorage.getItem(`dapurmama-order-${orderId}`);
@@ -41,6 +45,38 @@ function findOrder(orderId) {
   }
   // Try demo orders
   return DEMO_ORDERS[orderId] ?? null;
+}
+
+/* Find by phone -- scans localStorage orders + DEMO_ORDERS */
+function findByPhone(phone) {
+  const target = normalizePhone(phone);
+  if (!target || target.length < 6) return null;
+
+  // Check demo orders first
+  for (const id in DEMO_ORDERS) {
+    const o = DEMO_ORDERS[id];
+    if (o.customer && normalizePhone(o.customer.phone) === target) return o;
+  }
+  // Scan localStorage for saved orders
+  for (let i = 0; i < localStorage.length; i++) {
+    const key = localStorage.key(i);
+    if (!key || !key.startsWith("dapurmama-order-")) continue;
+    try {
+      const o = JSON.parse(localStorage.getItem(key));
+      if (o.customer && normalizePhone(o.customer.phone) === target) return o;
+    } catch (e) { /* skip */ }
+  }
+  return null;
+}
+
+/* Smart lookup -- accepts order ID or phone number */
+function findByQuery(q) {
+  if (!q) return null;
+  q = q.trim();
+  if (/^\d{1,6}$/.test(q)) {
+    return findOrder(parseInt(q, 10));
+  }
+  return findByPhone(q);
 }
 
 /* ---------- Rendering ---------- */
@@ -116,14 +152,14 @@ function showEmpty(message = "Enter your order ID to track its status.") {
   if (empty) empty.textContent = message;
 }
 
-function trackOrder(orderId) {
-  if (!orderId) {
-    showEmpty("Please enter an order ID.");
+function trackOrder(query) {
+  if (!query) {
+    showEmpty("Please enter your phone number or order ID.");
     return;
   }
-  const order = findOrder(parseInt(orderId, 10));
+  const order = findByQuery(query);
   if (!order) {
-    showEmpty(`No order found with ID #${orderId}. Try the demo ID 1042.`);
+    showEmpty(`No order found for "${query}". Try demo ID 1042 or phone +60 12-345 6789.`);
     return;
   }
   showOrder(order);

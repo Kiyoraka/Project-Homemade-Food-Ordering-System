@@ -195,15 +195,23 @@
 <script src="../shared/admin-login.js"></script>
 <script>
 document.addEventListener("DOMContentLoaded", () => {
-  // Today's picks (4 items, 2 visible at a time via snap-scroll)
+  // Today's picks (4 items, paged 2-up: 2 cards per page, swipe to next page)
   const picks = MENU.filter(m => m.available).slice(0, 4);
-  document.getElementById("picks").innerHTML = picks.map(item => `
-    <div class="pick-card" onclick="mAdd('${item.id}')">
-      <div class="pick-card__media"></div>
-      <div class="pick-card__body">
-        <div class="pick-card__name">${item.name}</div>
-        <div class="pick-card__price">${formatPrice(item.price)}</div>
-      </div>
+  const pages = [];
+  for (let i = 0; i < picks.length; i += 2) {
+    pages.push(picks.slice(i, i + 2));
+  }
+  document.getElementById("picks").innerHTML = pages.map(pageItems => `
+    <div class="pick-page">
+      ${pageItems.map(item => `
+        <div class="pick-card" onclick="mAdd('${item.id}')">
+          <div class="pick-card__media"></div>
+          <div class="pick-card__body">
+            <div class="pick-card__name">${item.name}</div>
+            <div class="pick-card__price">${formatPrice(item.price)}</div>
+          </div>
+        </div>
+      `).join("")}
     </div>
   `).join("");
 

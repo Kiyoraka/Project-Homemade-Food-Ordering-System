@@ -199,26 +199,29 @@
   border: none;
 }
 
-/* ---- Picks scroll (today's picks -- 2-up snap-scroll, 4 total) ----
-   Two cards visible at a time, swipe horizontally to reveal next pair.
-   Each card snaps cleanly to the start so partial cards never linger. */
+/* ---- Picks page-scroll (today's picks -- 2-up paged carousel) ----
+   4 picks split into 2 pages of 2 cards each. Each page fills the
+   viewport so only 2 cards are ever visible -- no partial peek.
+   Swipe snaps to the next page (cards 3+4) cleanly. */
 .m-picks-scroll {
   display: flex;
-  gap: var(--sp-3);
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   -webkit-overflow-scrolling: touch;
-  padding: 0 var(--sp-4) var(--sp-4);
   scrollbar-width: none;
+  padding-bottom: var(--sp-4);
 }
 
 .m-picks-scroll::-webkit-scrollbar { display: none; }
 
-.m-picks-scroll .pick-card {
-  flex-shrink: 0;
-  /* Each card = 50% of content area minus half the gap so two fit cleanly */
-  width: calc((100% - var(--sp-3)) / 2);
+.pick-page {
+  flex: 0 0 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sp-3);
+  padding: 0 var(--sp-4);
   scroll-snap-align: start;
+  box-sizing: border-box;
 }
 
 /* Legacy horizontal-scroll wrapper kept for backwards compatibility

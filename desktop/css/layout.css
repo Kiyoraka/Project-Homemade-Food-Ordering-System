@@ -62,7 +62,14 @@
 .top-nav {
   display: flex;
   align-items: center;
-  gap: var(--sp-5);
+  gap: var(--sp-3);
+}
+
+/* Right-side actions cluster (Login + Cart grouped) */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
 }
 
 .top-nav__link {

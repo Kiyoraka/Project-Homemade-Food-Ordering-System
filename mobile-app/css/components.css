@@ -199,7 +199,16 @@
   border: none;
 }
 
-/* ---- Horizontal scroll cards (today's picks) ---- */
+/* ---- Picks grid (today's picks -- 2-column layout) ---- */
+.m-picks-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sp-3);
+  padding: 0 var(--sp-4) var(--sp-4);
+}
+
+/* Legacy horizontal-scroll wrapper kept for backwards compatibility
+   if any other section still uses it */
 .h-scroll {
   display: flex;
   gap: var(--sp-3);
@@ -212,14 +221,25 @@
 .h-scroll::-webkit-scrollbar { display: none; }
 
 .pick-card {
-  flex-shrink: 0;
-  width: 160px;
   background: var(--clr-card);
   border: 1px solid var(--clr-border);
   border-radius: var(--radius-md);
   overflow: hidden;
-  scroll-snap-align: start;
   box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  transition: transform var(--t-base), box-shadow var(--t-base);
+}
+
+.pick-card:active {
+  transform: scale(0.98);
+}
+
+/* Inside .h-scroll the card needs fixed width; inside the grid it
+   stretches to fill its column */
+.h-scroll .pick-card {
+  flex-shrink: 0;
+  width: 160px;
+  scroll-snap-align: start;
 }
 
 .pick-card__media {

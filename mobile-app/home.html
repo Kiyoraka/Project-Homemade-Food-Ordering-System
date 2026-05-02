@@ -163,7 +163,7 @@
       <h3>Today's picks</h3>
       <a href="menu.html">View all</a>
     </div>
-    <div class="h-scroll" id="picks"></div>
+    <div class="m-picks-grid" id="picks"></div>
 
     <!-- ABOUT TEASER -->
     <section class="m-about">
@@ -195,8 +195,8 @@
 <script src="../shared/admin-login.js"></script>
 <script>
 document.addEventListener("DOMContentLoaded", () => {
-  // Today's picks (horizontal cards)
-  const picks = MENU.filter(m => m.available).slice(0, 5);
+  // Today's picks (2-column grid)
+  const picks = MENU.filter(m => m.available).slice(0, 2);
   document.getElementById("picks").innerHTML = picks.map(item => `
     <div class="pick-card" onclick="mAdd('${item.id}')">
       <div class="pick-card__media"></div>

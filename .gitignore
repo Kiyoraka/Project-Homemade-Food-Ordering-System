@@ -1,5 +1,19 @@
 # List of ignore folder and files
 /[Tt]emp/
+Project Resources/
+
 # List of ignore files
 *.exe
 *.txt
+*.log
+
+# OS junk
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor caches
+.vscode/
+.idea/
+*.swp
+*~

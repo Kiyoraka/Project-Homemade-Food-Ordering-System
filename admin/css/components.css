@@ -430,6 +430,20 @@
 .status-pill--cancelled  { background: var(--clr-alert-soft); color: var(--clr-alert); }
 
 /* ============================================================
+   SETTINGS LAYOUT HELPERS
+   ============================================================ */
+.settings-grid-2col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sp-4);
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .settings-grid-2col { grid-template-columns: 1fr; }
+}
+
+/* ============================================================
    SETTINGS TABS
    ============================================================ */
 .settings-tabs {

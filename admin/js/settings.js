@@ -31,8 +31,6 @@ function hydrateAdminSettings() {
     formAccount.elements.email.value = settingsState.admin.email;
     formAccount.elements.phone.value = settingsState.admin.phone;
   }
-
-  renderStaffList();
 }
 
 function saveAccount(e) {
@@ -65,38 +63,6 @@ function savePassword(e) {
   }
   f.reset();
   showAdminToast("Password changed (mock)", "success");
-}
-
-function renderStaffList() {
-  const list = document.querySelector("[data-staff-list]");
-  if (!list) return;
-  list.innerHTML = settingsState.admin.staff.map(s => `
-    <li>
-      <span><strong>${s.name}</strong><span class="staff-role">${s.role}</span></span>
-      <button class="btn btn--text btn--sm" onclick="removeStaff('${s.id}')">Remove</button>
-    </li>
-  `).join("");
-}
-
-function addStaff() {
-  const name = prompt("Staff name?");
-  if (!name) return;
-  const role = prompt("Role (e.g. delivery, kitchen)?", "delivery") || "staff";
-  const id = "s" + String(Date.now()).slice(-3);
-  settingsState.admin.staff.push({ id, name: name.trim(), role: role.trim() });
-  persistSettings();
-  renderStaffList();
-  showAdminToast(`${name} added to staff`, "success");
-}
-
-function removeStaff(id) {
-  const s = settingsState.admin.staff.find(x => x.id === id);
-  if (!s) return;
-  if (!confirm(`Remove ${s.name} from staff?`)) return;
-  settingsState.admin.staff = settingsState.admin.staff.filter(x => x.id !== id);
-  persistSettings();
-  renderStaffList();
-  showAdminToast(`${s.name} removed`, "default");
 }
 
 /* ============================================================
@@ -238,7 +204,6 @@ document.addEventListener("DOMContentLoaded", () => {
     hydrateAdminSettings();
     document.querySelector("[data-form-account]").addEventListener("submit", saveAccount);
     document.querySelector("[data-form-password]")?.addEventListener("submit", savePassword);
-    document.querySelector("[data-staff-add]")?.addEventListener("click", addStaff);
   }
 
   if (document.querySelector("[data-form-bio]")) {

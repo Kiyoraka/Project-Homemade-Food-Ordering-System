@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Orders — Mama Aminah's Admin</title>
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+</head>
+<body>
+  <div class="admin-app">
+    <aside class="admin-sidebar">
+      <div class="admin-sidebar__brand">
+        <span class="brand__mark">A</span>
+        <div>
+          <div class="admin-sidebar__title">Mama Aminah's</div>
+          <div class="admin-sidebar__subtitle">Admin</div>
+        </div>
+      </div>
+      <nav class="admin-nav">
+        <a class="admin-nav__link" href="dashboard.html"><span class="admin-nav__icon">&#9632;</span><span>Dashboard</span></a>
+        <a class="admin-nav__link is-active" href="orders.html"><span class="admin-nav__icon">&#9783;</span><span>Orders</span></a>
+        <a class="admin-nav__link" href="menu.html"><span class="admin-nav__icon">&#9743;</span><span>Menu</span></a>
+        <div class="admin-nav__group">
+          <div class="admin-nav__group-label">Settings</div>
+          <a class="admin-nav__link admin-nav__link--child" href="settings-admin.html"><span>Admin</span></a>
+          <a class="admin-nav__link admin-nav__link--child" href="settings-site.html"><span>Site</span></a>
+        </div>
+      </nav>
+      <div class="admin-sidebar__foot">
+        <a href="../desktop/index.html" class="admin-nav__link admin-nav__link--ghost"><span>&larr;</span><span>View public site</span></a>
+      </div>
+    </aside>
+
+    <div>
+      <header class="admin-topbar">
+        <div class="admin-topbar__title">
+          <h1>Orders</h1>
+          <span class="text-muted">Saturday, May 2 - 8 active orders</span>
+        </div>
+        <div class="admin-topbar__actions">
+          <div class="notif-wrap">
+            <button class="notif-btn" data-notif-toggle><span>&#9888;</span><span class="notif-btn__count" data-notif-count>0</span></button>
+            <div class="notif-dropdown" data-notif-dropdown>
+              <div class="notif-dropdown__head"><strong>Notifications</strong><button class="btn btn--text btn--sm" data-notif-mark-all>Mark all read</button></div>
+              <div class="notif-dropdown__list" data-notif-list></div>
+            </div>
+          </div>
+          <div class="user-menu"><button class="user-menu__btn"><span class="user-menu__avatar">M</span><span>Mama</span></button></div>
+        </div>
+      </header>
+
+      <main class="admin-main">
+        <section class="admin-section">
+          <div class="orders-toolbar">
+            <div class="orders-toolbar__filters">
+              <button class="btn btn--ghost btn--sm is-active" data-status-filter="all">All</button>
+              <button class="btn btn--ghost btn--sm" data-status-filter="received">Received</button>
+              <button class="btn btn--ghost btn--sm" data-status-filter="cooking">Cooking</button>
+              <button class="btn btn--ghost btn--sm" data-status-filter="ready">Ready</button>
+              <button class="btn btn--ghost btn--sm" data-status-filter="out">Out</button>
+              <button class="btn btn--ghost btn--sm" data-status-filter="delivered">Delivered</button>
+            </div>
+            <div class="orders-toolbar__search">
+              <input type="text" data-orders-search placeholder="Search by ID or customer..." />
+            </div>
+          </div>
+
+          <div class="data-table data-table--orders">
+            <div class="data-table__head">
+              <div>ID</div><div>Customer</div><div>Items</div><div>Total</div><div>Status</div><div></div>
+            </div>
+            <div data-orders-table-body></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Order detail drawer -->
+  <div class="drawer-backdrop" data-order-backdrop></div>
+  <aside class="drawer" data-order-drawer aria-label="Order detail">
+    <div class="drawer__head">
+      <h3 data-order-title>Order #</h3>
+      <button class="drawer__close" data-order-drawer-close>&times;</button>
+    </div>
+    <div class="drawer__body" data-order-body></div>
+    <div class="drawer__foot">
+      <button class="btn btn--ghost" data-order-drawer-close>Close</button>
+      <button class="btn btn--primary">Print receipt</button>
+    </div>
+  </aside>
+
+  <!-- Active style for filter buttons -->
+  <style>[data-status-filter].is-active { background: var(--clr-primary); color: var(--clr-card); border-color: var(--clr-primary); }</style>
+
+  <script src="js/data.js"></script>
+  <script src="js/notifications.js"></script>
+  <script src="js/orders-table.js"></script>
+</body>
+</html>

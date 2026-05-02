@@ -520,6 +520,8 @@
   height: 64px;
   border-radius: var(--radius-sm);
   background: linear-gradient(135deg, var(--clr-primary-soft), var(--clr-accent-amber));
+  background-size: cover;
+  background-position: center;
 }
 
 .m-menu-card__body {

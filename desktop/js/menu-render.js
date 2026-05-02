@@ -21,7 +21,7 @@ function renderDishCards(targetSelector, items, opts = {}) {
       : "";
     return `
       <article class="dish-card${soldOutClass}">
-        <div class="dish-card__media">${badge}</div>
+        <div class="dish-card__media" style="background-image:url('${item.image}')">${badge}</div>
         <div class="dish-card__body">
           <h3 class="dish-card__name">${item.name}</h3>
           <p class="dish-card__desc">${item.description}</p>
@@ -56,7 +56,7 @@ function renderMenuRows(targetSelector, items) {
     const soldOut = !item.available;
     return `
       <article class="menu-row" ${soldOut ? 'aria-disabled="true"' : ""}>
-        <div class="menu-row__media"></div>
+        <div class="menu-row__media" style="background-image:url('${item.image}')"></div>
         <div>
           <h3 class="menu-row__name">${item.name}</h3>
           <p class="menu-row__desc">${item.description}</p>

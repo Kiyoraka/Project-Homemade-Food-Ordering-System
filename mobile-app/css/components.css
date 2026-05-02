@@ -262,6 +262,8 @@
 .pick-card__media {
   height: 100px;
   background: linear-gradient(135deg, var(--clr-primary-soft), var(--clr-accent-amber));
+  background-size: cover;
+  background-position: center;
 }
 
 .pick-card__body {
@@ -331,6 +333,8 @@
 .m-menu-row__media {
   height: 80px;
   background: linear-gradient(135deg, var(--clr-primary-soft), var(--clr-accent-amber));
+  background-size: cover;
+  background-position: center;
 }
 
 .m-menu-row__body {

@@ -27,6 +27,9 @@
   aspect-ratio: 4 / 5;
   background:
     linear-gradient(160deg, var(--clr-accent-amber) 0%, var(--clr-primary) 60%, var(--clr-primary-deep) 100%);
+  background-image: url('../img/cook.jpg');
+  background-size: cover;
+  background-position: center;
   box-shadow: var(--shadow-lg);
   position: relative;
 }
@@ -103,6 +106,9 @@
   border-radius: var(--radius-lg);
   background:
     radial-gradient(circle at 30% 30%, var(--clr-primary-soft), var(--clr-copper) 100%);
+  background-image: url('../img/kitchen-wide.jpg');
+  background-size: cover;
+  background-position: center;
   box-shadow: var(--shadow-md);
 }
 
@@ -135,15 +141,10 @@
   overflow: hidden;
 }
 
-.about-gallery__tile:nth-child(odd) {
-  background:
-    linear-gradient(135deg, var(--clr-accent-amber), var(--clr-primary));
-}
-
-.about-gallery__tile:nth-child(even) {
-  background:
-    linear-gradient(135deg, var(--clr-copper), var(--clr-primary-deep));
-}
+.about-gallery__tile:nth-child(1) { background-image: url('../img/about-spice-grinder.jpg'); }
+.about-gallery__tile:nth-child(2) { background-image: url('../img/about-recipe-book.jpg'); }
+.about-gallery__tile:nth-child(3) { background-image: url('../img/about-pasar-morning.jpg'); }
+.about-gallery__tile:nth-child(4) { background-image: url('../img/about-mamas-hands.jpg'); }
 
 .recipe-lineage {
   border-left: 3px solid var(--clr-accent-amber);
@@ -265,6 +266,8 @@
   height: 90px;
   border-radius: var(--radius-sm);
   background: linear-gradient(135deg, var(--clr-primary-soft), var(--clr-accent-amber));
+  background-size: cover;
+  background-position: center;
   overflow: hidden;
 }
 

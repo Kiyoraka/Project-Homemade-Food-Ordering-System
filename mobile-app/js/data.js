@@ -33,18 +33,18 @@ const CATEGORIES = [
 ];
 
 const MENU = [
-  { id: "m01", name: "Nasi Lemak Special", category: "mains",    price: 8.00,  available: true,  badge: "Today's Pick" },
-  { id: "m02", name: "Rendang Daging",     category: "mains",    price: 18.00, available: true,  badge: null },
-  { id: "m03", name: "Ayam Masak Merah",   category: "mains",    price: 14.00, available: true,  badge: null },
-  { id: "m04", name: "Sambal Udang Petai", category: "sambals",  price: 12.00, available: false, badge: null },
-  { id: "m05", name: "Kuih Keria",         category: "desserts", price: 5.00,  available: true,  badge: null },
-  { id: "m06", name: "Sayur Lodeh",        category: "sides",    price: 7.00,  available: true,  badge: null },
-  { id: "m07", name: "Acar Buah",          category: "sides",    price: 4.50,  available: true,  badge: null },
-  { id: "m08", name: "Sambal Belacan",     category: "sambals",  price: 3.50,  available: true,  badge: null },
-  { id: "m09", name: "Bubur Cha Cha",      category: "desserts", price: 6.00,  available: true,  badge: null },
-  { id: "m10", name: "Teh Tarik",          category: "drinks",   price: 4.00,  available: true,  badge: null },
-  { id: "m11", name: "Air Bandung",        category: "drinks",   price: 4.00,  available: true,  badge: null },
-  { id: "m12", name: "Kuih Lapis",         category: "desserts", price: 5.50,  available: true,  badge: null }
+  { id: "m01", name: "Nasi Lemak Special", category: "mains",    price: 8.00,  available: true,  badge: "Today's Pick", image: "../desktop/img/dishes/nasi-lemak.jpg" },
+  { id: "m02", name: "Rendang Daging",     category: "mains",    price: 18.00, available: true,  badge: null, image: "../desktop/img/dishes/rendang.jpg" },
+  { id: "m03", name: "Ayam Masak Merah",   category: "mains",    price: 14.00, available: true,  badge: null, image: "../desktop/img/dishes/ayam-merah.jpg" },
+  { id: "m04", name: "Sambal Udang Petai", category: "sambals",  price: 12.00, available: false, badge: null, image: "../desktop/img/dishes/sambal-udang.jpg" },
+  { id: "m05", name: "Kuih Keria",         category: "desserts", price: 5.00,  available: true,  badge: null, image: "../desktop/img/dishes/kuih-keria.jpg" },
+  { id: "m06", name: "Sayur Lodeh",        category: "sides",    price: 7.00,  available: true,  badge: null, image: "../desktop/img/dishes/sayur-lodeh.jpg" },
+  { id: "m07", name: "Acar Buah",          category: "sides",    price: 4.50,  available: true,  badge: null, image: "../desktop/img/dishes/acar-buah.jpg" },
+  { id: "m08", name: "Sambal Belacan",     category: "sambals",  price: 3.50,  available: true,  badge: null, image: "../desktop/img/dishes/sambal-belacan.jpg" },
+  { id: "m09", name: "Bubur Cha Cha",      category: "desserts", price: 6.00,  available: true,  badge: null, image: "../desktop/img/dishes/bubur-cha-cha.jpg" },
+  { id: "m10", name: "Teh Tarik",          category: "drinks",   price: 4.00,  available: true,  badge: null, image: "../desktop/img/dishes/teh-tarik.jpg" },
+  { id: "m11", name: "Air Bandung",        category: "drinks",   price: 4.00,  available: true,  badge: null, image: "../desktop/img/dishes/bandung.jpg" },
+  { id: "m12", name: "Kuih Lapis",         category: "desserts", price: 5.50,  available: true,  badge: null, image: "../desktop/img/dishes/kuih-lapis.jpg" }
 ];
 
 /* (REORDER removed -- no per-user history without accounts) */

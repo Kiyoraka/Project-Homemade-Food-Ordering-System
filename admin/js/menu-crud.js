@@ -21,7 +21,7 @@ function renderMenuTable() {
   if (isMobileMenuView()) {
     target.innerHTML = menuState.map(item => `
       <div class="m-menu-card ${item.available ? "" : "is-sold-out"}">
-        <div class="m-menu-card__media"></div>
+        <div class="m-menu-card__media" style="background-image:url('${item.image}')"></div>
         <div class="m-menu-card__body">
           <div class="m-menu-card__head">
             <span class="m-menu-card__name">${item.name}</span>
@@ -45,7 +45,7 @@ function renderMenuTable() {
   } else {
     target.innerHTML = menuState.map(item => `
       <div class="data-table__row">
-        <div class="data-table__cell"><div class="menu-cell-img"></div></div>
+        <div class="data-table__cell"><div class="menu-cell-img" style="background-image:url('${item.image}');background-size:cover;background-position:center"></div></div>
         <div class="data-table__cell">
           <strong>${item.name}</strong>
           <div class="text-muted" style="font-size:11px">

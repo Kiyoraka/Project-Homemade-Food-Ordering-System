@@ -67,7 +67,7 @@ function renderList() {
   const items = getMenuByCategory(activeCat);
   document.getElementById("menu-list").innerHTML = items.map(item => `
     <div class="m-menu-row ${item.available ? "" : "is-sold-out"}">
-      <div class="m-menu-row__media"></div>
+      <div class="m-menu-row__media" style="background-image:url('${item.image}')"></div>
       <div class="m-menu-row__body">
         <div>
           <div class="m-menu-row__name">${item.name}</div>

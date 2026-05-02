@@ -107,6 +107,8 @@
   aspect-ratio: 4 / 3;
   background:
     linear-gradient(135deg, var(--clr-primary-soft) 0%, var(--clr-accent-amber) 100%);
+  background-size: cover;
+  background-position: center;
   position: relative;
   overflow: hidden;
 }

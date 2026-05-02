@@ -437,13 +437,15 @@
   background: var(--clr-card);
   border: 1px solid var(--clr-border);
   border-radius: var(--radius-md);
-  padding: var(--sp-3) var(--sp-4);
+  padding: var(--sp-3) var(--sp-3);
   margin-bottom: var(--sp-2);
   cursor: pointer;
   box-shadow: var(--shadow-sm);
   transition: transform var(--t-base), border-color var(--t-base);
   box-sizing: border-box;
   width: 100%;
+  max-width: 100%;
+  overflow: hidden;
 }
 
 .m-order-card:active,

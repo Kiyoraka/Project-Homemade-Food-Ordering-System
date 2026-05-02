@@ -42,7 +42,7 @@ function renderOrdersTable() {
     target.innerHTML = list.map(o => {
       const itemCount = o.items.reduce((s, i) => s + i.qty, 0);
       return `
-        <div class="m-order-card" data-order-id="${o.id}">
+        <div class="m-order-card m-order-card--${o.status}" data-order-id="${o.id}">
           <div class="m-order-card__head">
             <span class="m-order-card__id">Order #${o.id}</span>
             <span class="status-pill status-pill--${o.status}">${o.status}</span>

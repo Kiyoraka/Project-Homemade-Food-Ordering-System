@@ -267,17 +267,25 @@
     gap: var(--sp-4);
   }
 
-  /* Hide the table chrome on mobile -- cards rendered separately by JS */
+  /* Hide the table chrome on mobile -- cards rendered separately by JS.
+     !important required because components.css loads after layout.css and
+     would otherwise win the display battle for .data-table__head. */
   .data-table {
-    background: transparent;
-    border: none;
-    box-shadow: none;
-    border-radius: 0;
-    overflow: visible;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    overflow: visible !important;
   }
 
   .data-table__head {
-    display: none;
+    display: none !important;
+  }
+
+  /* Defensive: reset grid columns so any stray .data-table__row that does
+     not use the new card markup still flows naturally */
+  .data-table__row {
+    grid-template-columns: 1fr !important;
   }
 
   /* Toolbar stacks */

@@ -442,12 +442,29 @@
   cursor: pointer;
   box-shadow: var(--shadow-sm);
   transition: transform var(--t-base), border-color var(--t-base);
+  box-sizing: border-box;
+  width: 100%;
 }
 
 .m-order-card:active,
 .m-menu-card:active {
   transform: scale(0.98);
   border-color: var(--clr-border-strong);
+}
+
+/* Status-tinted backgrounds -- whole card washes with status color */
+.m-order-card--received   { background: var(--clr-warning-soft);  border-color: var(--clr-warning); }
+.m-order-card--cooking    { background: var(--clr-primary-soft);  border-color: var(--clr-primary); }
+.m-order-card--ready      { background: #DBE6F0;                  border-color: var(--clr-info); }
+.m-order-card--out        { background: #FAE8C4;                  border-color: var(--clr-accent-amber); }
+.m-order-card--delivered  { background: var(--clr-success-soft);  border-color: var(--clr-success); }
+.m-order-card--cancelled  { background: var(--clr-alert-soft);    border-color: var(--clr-alert); }
+
+/* Inside a tinted card, the status pill needs higher contrast */
+.m-order-card--cooking .status-pill,
+.m-order-card--received .status-pill,
+.m-order-card--out .status-pill {
+  background: var(--clr-card);
 }
 
 .m-order-card__head {

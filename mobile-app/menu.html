@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Menu — Mama Aminah's</title>
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/phone-frame.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+</head>
+<body>
+
+<div class="phone-frame">
+  <div class="status-bar">
+    <span class="status-bar__time">9:41</span>
+    <span class="status-bar__icons">.ill 5G [bat]</span>
+  </div>
+
+  <div class="phone-content">
+    <header class="app-header">
+      <button class="app-header__back" onclick="history.back()">&lsaquo;</button>
+      <div class="app-header__title">Today's Menu</div>
+    </header>
+
+    <!-- Filter chips (horizontal scroll) -->
+    <div class="chip-row" id="chip-row"></div>
+
+    <!-- Menu list -->
+    <div class="m-menu-list" id="menu-list"></div>
+  </div>
+
+  <nav class="bottom-tab" data-bottom-tab></nav>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/tab-nav.js"></script>
+<script src="js/cart.js"></script>
+<script>
+let activeCat = "all";
+
+function renderChips() {
+  document.getElementById("chip-row").innerHTML = CATEGORIES.map(c => `
+    <button class="chip ${c.id === activeCat ? "is-active" : ""}"
+            onclick="setCat('${c.id}')">
+      ${c.label}
+    </button>
+  `).join("");
+}
+
+function setCat(c) {
+  activeCat = c;
+  renderChips();
+  renderList();
+}
+
+function renderList() {
+  const items = getMenuByCategory(activeCat);
+  document.getElementById("menu-list").innerHTML = items.map(item => `
+    <div class="m-menu-row ${item.available ? "" : "is-sold-out"}">
+      <div class="m-menu-row__media"></div>
+      <div class="m-menu-row__body">
+        <div>
+          <div class="m-menu-row__name">${item.name}</div>
+        </div>
+        <div class="m-menu-row__action">
+          <span class="m-menu-row__price">${formatPrice(item.price)}</span>
+          <button class="m-menu-row__add"
+                  onclick="mAdd('${item.id}')"
+                  ${item.available ? "" : "disabled"}>+</button>
+        </div>
+      </div>
+    </div>
+  `).join("");
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  renderChips();
+  renderList();
+});
+</script>
+</body>
+</html>

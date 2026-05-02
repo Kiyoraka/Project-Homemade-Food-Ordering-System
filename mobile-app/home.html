@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Home — Mama Aminah's</title>
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/phone-frame.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+</head>
+<body>
+
+<div class="phone-frame">
+  <div class="status-bar">
+    <span class="status-bar__time">9:41</span>
+    <span class="status-bar__icons">.ill 5G [bat]</span>
+  </div>
+
+  <div class="phone-content">
+    <!-- Greeting -->
+    <div class="greeting">
+      <div class="greeting__hello">Selamat pagi, <span id="user-first">Aliff</span></div>
+      <div class="greeting__sub">What feels like home today?</div>
+    </div>
+
+    <!-- Search -->
+    <div class="search-bar">
+      <span class="search-bar__icon">&#128270;</span>
+      <input class="search-bar__input" placeholder="Search dish..." />
+    </div>
+
+    <!-- Today's Picks (horizontal scroll) -->
+    <div class="m-section-head">
+      <h3>Today's picks</h3>
+      <a href="menu.html">View all</a>
+    </div>
+    <div class="h-scroll" id="picks"></div>
+
+    <!-- Reorder -->
+    <div class="m-section-head">
+      <h3>Reorder favourites</h3>
+    </div>
+    <ul class="reorder-list" id="reorder-list"></ul>
+
+    <div style="height:24px"></div>
+  </div>
+
+  <nav class="bottom-tab" data-bottom-tab></nav>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/tab-nav.js"></script>
+<script src="js/cart.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  document.getElementById("user-first").textContent = USER.name;
+
+  // Today's picks (horizontal cards)
+  const picks = MENU.filter(m => m.available).slice(0, 5);
+  document.getElementById("picks").innerHTML = picks.map(item => `
+    <div class="pick-card" onclick="mAdd('${item.id}')">
+      <div class="pick-card__media"></div>
+      <div class="pick-card__body">
+        <div class="pick-card__name">${item.name}</div>
+        <div class="pick-card__price">${formatPrice(item.price)}</div>
+      </div>
+    </div>
+  `).join("");
+
+  // Reorder list
+  document.getElementById("reorder-list").innerHTML = REORDER.map(id => {
+    const item = getMenuItem(id);
+    if (!item) return "";
+    return `
+      <li>
+        <span><strong>${item.name}</strong> &middot; <span class="text-muted" style="color:var(--clr-soft-brown)">${formatPrice(item.price)}</span></span>
+        <button onclick="mAdd('${item.id}')" aria-label="Reorder">&#8635;</button>
+      </li>
+    `;
+  }).join("");
+});
+</script>
+</body>
+</html>

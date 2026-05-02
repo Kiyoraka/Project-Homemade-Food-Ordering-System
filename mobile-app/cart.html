@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cart — Mama Aminah's</title>
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/phone-frame.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+</head>
+<body>
+
+<div class="phone-frame">
+  <div class="status-bar">
+    <span class="status-bar__time">9:41</span>
+    <span class="status-bar__icons">.ill 5G [bat]</span>
+  </div>
+
+  <div class="phone-content" style="display:flex;flex-direction:column;padding-bottom:0">
+    <header class="app-header">
+      <button class="app-header__back" onclick="history.back()">&lsaquo;</button>
+      <div class="app-header__title">Your Cart</div>
+    </header>
+
+    <div data-mcart-list style="flex:1;overflow-y:auto"></div>
+
+    <div data-mcart-total-row class="m-cart-total hidden" style="margin-bottom:var(--bottom-tab-h)">
+      <div class="m-cart-total__row">
+        <span>Subtotal</span>
+        <span data-mcart-subtotal>RM 0.00</span>
+      </div>
+      <div class="m-cart-total__row">
+        <span>Delivery</span>
+        <span data-mcart-fee>RM 5.00</span>
+      </div>
+      <div class="m-cart-total__row m-cart-total__row--total">
+        <span>Total</span>
+        <span data-mcart-total>RM 0.00</span>
+      </div>
+      <button class="btn btn--primary btn--block btn--lg" data-mcart-checkout style="margin-top:12px">
+        Checkout
+      </button>
+    </div>
+  </div>
+
+  <nav class="bottom-tab" data-bottom-tab></nav>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/tab-nav.js"></script>
+<script src="js/cart.js"></script>
+</body>
+</html>

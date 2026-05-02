@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Track — Mama Aminah's</title>
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/phone-frame.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+</head>
+<body>
+
+<div class="phone-frame">
+  <div class="status-bar">
+    <span class="status-bar__time">9:41</span>
+    <span class="status-bar__icons">.ill 5G [bat]</span>
+  </div>
+
+  <div class="phone-content">
+    <header class="app-header">
+      <button class="app-header__back" onclick="history.back()">&lsaquo;</button>
+      <div class="app-header__title">Track Order</div>
+    </header>
+
+    <!-- Active order timeline -->
+    <div id="active-order"></div>
+
+    <!-- ETA card -->
+    <div class="eta-card" id="eta-card"></div>
+
+    <!-- Order summary -->
+    <div class="m-summary" id="summary"></div>
+
+    <!-- Call CTA -->
+    <div style="padding:0 16px 24px">
+      <a href="tel:+60123456789" class="btn btn--ghost btn--block">
+        Call Mama
+      </a>
+    </div>
+
+    <!-- Order history -->
+    <div class="m-section-head">
+      <h3>Past orders</h3>
+    </div>
+    <div id="history" style="padding:0 16px 24px"></div>
+  </div>
+
+  <nav class="bottom-tab" data-bottom-tab></nav>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/tab-nav.js"></script>
+<script src="js/cart.js"></script>
+<script>
+const STATUS_FLOW = ["received", "cooking", "ready", "out", "delivered"];
+
+document.addEventListener("DOMContentLoaded", () => {
+  // Active order timeline
+  const active = ACTIVE_ORDER;
+  const currentIdx = STATUS_FLOW.indexOf(active.status);
+
+  document.getElementById("active-order").innerHTML = `
+    <div style="padding:16px 16px 0">
+      <p style="font-size:12px;color:var(--clr-soft-brown);margin:0">Active order</p>
+      <h2 style="font-family:var(--font-display);margin:4px 0 0">#${active.id}</h2>
+    </div>
+    <div class="m-timeline">
+      ${STATUS_FLOW.map((s, i) => {
+        const cls = i < currentIdx ? "is-done" : i === currentIdx ? "is-current" : "";
+        return `<div class="m-timeline__step ${cls}">
+          <div class="m-timeline__dot">${i + 1}</div>
+          <div class="m-timeline__label">${s}</div>
+        </div>`;
+      }).join("")}
+    </div>
+  `;
+
+  // ETA card
+  document.getElementById("eta-card").innerHTML = `
+    <div class="eta-card__label">Estimated arrival</div>
+    <div class="eta-card__time">${active.etaMinutes} min</div>
+    <div class="eta-card__sub">Cooking now &middot; Mama is preparing your order</div>
+  `;
+
+  // Summary
+  const lines = active.items.map(line => {
+    const item = getMenuItem(line.menuId);
+    return `<div class="m-summary__row">
+      <span>${item?.name ?? line.menuId} <span style="color:var(--clr-soft-brown)">x${line.qty}</span></span>
+      <span>${formatPrice((item?.price ?? 0) * line.qty)}</span>
+    </div>`;
+  }).join("");
+
+  document.getElementById("summary").innerHTML = `
+    ${lines}
+    <div class="m-summary__row"><span>Delivery</span><span>${formatPrice(active.deliveryFee)}</span></div>
+    <div class="m-summary__row"><span>Total</span><span>${formatPrice(active.total)}</span></div>
+  `;
+
+  // History
+  document.getElementById("history").innerHTML = ORDER_HISTORY.map(o => `
+    <div style="padding:12px 16px;background:var(--clr-card);border:1px solid var(--clr-border);border-radius:12px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;font-size:14px">
+      <div>
+        <div><strong>#${o.id}</strong> &middot; ${o.items} items</div>
+        <div style="font-size:12px;color:var(--clr-soft-brown)">${o.date} &middot; ${o.status}</div>
+      </div>
+      <div style="font-weight:bold;color:var(--clr-primary-deep)">${formatPrice(o.total)}</div>
+    </div>
+  `).join("");
+});
+</script>
+</body>
+</html>

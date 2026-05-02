@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Menu — Mama Aminah's Kitchen</title>
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html">
+        <span class="brand__mark">A</span>
+        <span>Mama Aminah's</span>
+      </a>
+      <nav class="top-nav">
+        <a class="top-nav__link" href="index.html">Home</a>
+        <a class="top-nav__link" href="about.html">About</a>
+        <a class="top-nav__link is-active" href="menu.html">Menu</a>
+        <a class="top-nav__link" href="track.html">Track</a>
+      </nav>
+      <button class="cart-trigger" data-cart-open>
+        <span>Cart</span>
+        <span class="cart-trigger__count" data-cart-count>0</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <div class="container layout-sidebar">
+      <aside class="menu-sidebar">
+        <h3 class="menu-sidebar__heading">Categories</h3>
+        <ul class="category-list bare" data-categories></ul>
+
+        <h3 class="menu-sidebar__heading">Filters</h3>
+        <div class="filter-chips">
+          <button class="filter-chip" data-filter="vegan">Vegan</button>
+          <button class="filter-chip" data-filter="halal">Halal</button>
+          <button class="filter-chip" data-filter="spicy">Spicy</button>
+          <button class="filter-chip" data-filter="sweet">Sweet</button>
+        </div>
+
+        <p class="text-muted" style="margin-top:32px;font-size:12px">Stock updates every morning. Sold-out items refresh tomorrow.</p>
+      </aside>
+
+      <section>
+        <div style="display:flex;justify-content:space-between;align-items:end;margin-bottom:24px">
+          <div>
+            <span class="handwritten">Today's menu~</span>
+            <h1 style="margin:0">Saturday, May 2</h1>
+          </div>
+          <p class="text-muted" style="margin:0">Cooked fresh this morning. Delivery RM 5.00 flat.</p>
+        </div>
+        <div class="menu-list" data-menu-list></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__bottom">
+        &copy; 2026 Mama Aminah's Kitchen.
+      </div>
+    </div>
+  </footer>
+
+  <div class="cart-drawer-backdrop"></div>
+  <aside class="cart-drawer">
+    <div class="cart-drawer__head">
+      <h3 class="cart-drawer__title">Your Cart</h3>
+      <button class="cart-drawer__close" data-cart-close>&times;</button>
+    </div>
+    <div class="cart-drawer__body" data-cart-body></div>
+    <div class="cart-drawer__foot">
+      <div class="cart-drawer__total">
+        <span>Subtotal</span>
+        <span data-cart-total class="tabular">RM 0.00</span>
+      </div>
+      <button class="btn btn--primary btn--block btn--lg" data-cart-checkout>Checkout</button>
+    </div>
+  </aside>
+
+  <script src="js/data.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/menu-render.js"></script>
+</body>
+</html>

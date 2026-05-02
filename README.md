@@ -10,15 +10,25 @@ data ready to view in any browser.
 
 ## Quick start
 
-Opening the project folder in a browser auto-redirects to the customer
-landing page (root `index.html` is a meta-refresh stub pointing at
-`desktop/index.html`). To jump elsewhere:
+Opening the project folder in a browser auto-routes by viewport width
+(threshold `768px`):
+
+- Wide screens land on the **desktop** site (`desktop/index.html`)
+- Narrow screens land on the **mobile-app** mockup (`mobile-app/home.html`)
+- Resizing across the threshold triggers a redirect to the matching set
+
+To jump directly:
 
 | Set | Folder | Open this file | Purpose |
 |---|---|---|---|
-| Desktop public site | `desktop/` | `desktop/index.html` | Wide-canvas customer-facing site (default) |
-| Mobile-app mockup | `mobile-app/` | `mobile-app/index.html` | Phone-frame native-app aesthetic |
-| Admin dashboard | `admin/` | `admin/dashboard.html` | Operations tool for the cook/owner |
+| Desktop public site | `desktop/` | `desktop/index.html` | Wide-canvas customer-facing site (default for >=768px) |
+| Mobile-app mockup | `mobile-app/` | `mobile-app/index.html` | Phone-frame native-app aesthetic (default for <768px) |
+| Admin dashboard | `admin/` | `admin/dashboard.html` | Operations tool for the cook/owner (no auto-route) |
+
+**Disable auto-route**: append `?preview=1` to any URL to lock the
+current view for the rest of the browser session — useful for
+reviewing the mobile-app mockup on a desktop browser without being
+redirected away. E.g. `mobile-app/home.html?preview=1`.
 
 Double-click any of the above. If your browser blocks local font or
 image loads on `file://`, run a quick static server from this folder:

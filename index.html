@@ -2,11 +2,23 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta http-equiv="refresh" content="0; url=desktop/index.html" />
   <title>Mama Aminah's Kitchen</title>
-  <script>window.location.replace("desktop/index.html");</script>
+  <script>
+    /* Root entry: pick destination based on viewport width.
+       Threshold 768px matches shared/auto-route.js. */
+    (function () {
+      var dest = window.innerWidth < 768
+        ? "mobile-app/home.html"
+        : "desktop/index.html";
+      window.location.replace(dest);
+    })();
+  </script>
+  <meta http-equiv="refresh" content="1; url=desktop/index.html" />
 </head>
 <body>
-  <p>Redirecting to <a href="desktop/index.html">Mama Aminah's Kitchen</a>...</p>
+  <p>Redirecting...
+    <a href="desktop/index.html">Desktop</a> &middot;
+    <a href="mobile-app/home.html">Mobile</a>
+  </p>
 </body>
 </html>

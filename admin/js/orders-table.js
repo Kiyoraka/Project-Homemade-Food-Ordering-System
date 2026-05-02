@@ -25,6 +25,9 @@ function filteredOrders() {
   return list;
 }
 
+const MOBILE_BREAKPOINT = 900;
+function isMobileView() { return window.innerWidth < MOBILE_BREAKPOINT; }
+
 function renderOrdersTable() {
   const target = document.querySelector("[data-orders-table-body]");
   if (!target) return;
@@ -35,24 +38,59 @@ function renderOrdersTable() {
     return;
   }
 
-  target.innerHTML = list.map(o => `
-    <div class="data-table__row" data-order-id="${o.id}">
-      <div class="data-table__cell data-table__cell-id">#${o.id}</div>
-      <div class="data-table__cell">${o.customer}</div>
-      <div class="data-table__cell">${o.items.reduce((s, i) => s + i.qty, 0)}</div>
-      <div class="data-table__cell data-table__cell-money">${formatPrice(o.total)}</div>
-      <div class="data-table__cell"><span class="status-pill status-pill--${o.status}">${o.status}</span></div>
-      <div class="data-table__cell"><button class="btn btn--ghost btn--sm">View</button></div>
-    </div>
-  `).join("");
+  if (isMobileView()) {
+    target.innerHTML = list.map(o => {
+      const itemCount = o.items.reduce((s, i) => s + i.qty, 0);
+      return `
+        <div class="m-order-card" data-order-id="${o.id}">
+          <div class="m-order-card__head">
+            <span class="m-order-card__id">Order #${o.id}</span>
+            <span class="status-pill status-pill--${o.status}">${o.status}</span>
+          </div>
+          <div class="m-order-card__customer">${o.customer}</div>
+          <div class="m-order-card__meta">
+            <span>${itemCount} item${itemCount === 1 ? "" : "s"}</span>
+            <span class="m-order-card__total">${formatPrice(o.total)}</span>
+          </div>
+        </div>
+      `;
+    }).join("");
+  } else {
+    target.innerHTML = list.map(o => `
+      <div class="data-table__row" data-order-id="${o.id}">
+        <div class="data-table__cell data-table__cell-id">#${o.id}</div>
+        <div class="data-table__cell">${o.customer}</div>
+        <div class="data-table__cell">${o.items.reduce((s, i) => s + i.qty, 0)}</div>
+        <div class="data-table__cell data-table__cell-money">${formatPrice(o.total)}</div>
+        <div class="data-table__cell"><span class="status-pill status-pill--${o.status}">${o.status}</span></div>
+        <div class="data-table__cell"><button class="btn btn--ghost btn--sm">View</button></div>
+      </div>
+    `).join("");
+  }
 
-  // Wire row clicks
-  target.querySelectorAll(".data-table__row").forEach(row => {
+  // Wire clicks across both render modes
+  target.querySelectorAll("[data-order-id]").forEach(row => {
     row.addEventListener("click", () => {
       openOrderDetail(parseInt(row.dataset.orderId, 10));
     });
   });
 }
+
+// Re-render on viewport crossing breakpoint
+window.addEventListener("resize", (function () {
+  let lastMobile = isMobileView();
+  let resizeTimer;
+  return function () {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function () {
+      const nowMobile = isMobileView();
+      if (nowMobile !== lastMobile) {
+        lastMobile = nowMobile;
+        renderOrdersTable();
+      }
+    }, 250);
+  };
+})());
 
 function openOrderDetail(orderId) {
   const order = ordersState.find(o => o.id === orderId);

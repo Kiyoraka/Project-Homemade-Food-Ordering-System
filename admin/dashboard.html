@@ -119,18 +119,52 @@
         </div>
       `).join("");
 
-      // Recent orders (top 5)
-      const recentTarget = document.getElementById("recent-orders");
-      const recent = ORDERS.slice(0, 5);
-      recentTarget.innerHTML = recent.map(o => `
-        <div class="dash-orders-condensed" onclick="window.location.href='orders.html?focus=${o.id}'">
-          <div class="data-table__cell-id">#${o.id}</div>
-          <div>${o.customer}</div>
-          <div class="data-table__cell-money">${formatPrice(o.total)}</div>
-          <div><span class="status-pill status-pill--${o.status}">${o.status}</span></div>
-          <div class="dash-time">${timeAgo(o.createdAt)}</div>
-        </div>
-      `).join("");
+      // Recent orders (top 5) -- card layout on mobile, condensed row on desktop
+      function renderRecent() {
+        const recentTarget = document.getElementById("recent-orders");
+        const recent = ORDERS.slice(0, 5);
+        const isMobile = window.innerWidth < 900;
+        if (isMobile) {
+          recentTarget.innerHTML = recent.map(o => {
+            const itemCount = o.items.reduce((s, i) => s + i.qty, 0);
+            return `
+              <div class="m-order-card" onclick="window.location.href='orders.html?focus=${o.id}'">
+                <div class="m-order-card__head">
+                  <span class="m-order-card__id">Order #${o.id}</span>
+                  <span class="status-pill status-pill--${o.status}">${o.status}</span>
+                </div>
+                <div class="m-order-card__customer">${o.customer}</div>
+                <div class="m-order-card__meta">
+                  <span>${itemCount} item${itemCount === 1 ? "" : "s"} &middot; ${timeAgo(o.createdAt)}</span>
+                  <span class="m-order-card__total">${formatPrice(o.total)}</span>
+                </div>
+              </div>
+            `;
+          }).join("");
+        } else {
+          recentTarget.innerHTML = recent.map(o => `
+            <div class="dash-orders-condensed" onclick="window.location.href='orders.html?focus=${o.id}'">
+              <div class="data-table__cell-id">#${o.id}</div>
+              <div>${o.customer}</div>
+              <div class="data-table__cell-money">${formatPrice(o.total)}</div>
+              <div><span class="status-pill status-pill--${o.status}">${o.status}</span></div>
+              <div class="dash-time">${timeAgo(o.createdAt)}</div>
+            </div>
+          `).join("");
+        }
+      }
+      renderRecent();
+      window.addEventListener("resize", (function () {
+        let last = window.innerWidth < 900;
+        let t;
+        return function () {
+          clearTimeout(t);
+          t = setTimeout(function () {
+            const now = window.innerWidth < 900;
+            if (now !== last) { last = now; renderRecent(); }
+          }, 250);
+        };
+      })());
 
       // Alerts
       const alerts = [

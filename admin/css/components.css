@@ -430,6 +430,127 @@
 .status-pill--cancelled  { background: var(--clr-alert-soft); color: var(--clr-alert); }
 
 /* ============================================================
+   MOBILE CARDS (Orders + Menu) -- proper card layouts on mobile
+   ============================================================ */
+.m-order-card,
+.m-menu-card {
+  background: var(--clr-card);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-md);
+  padding: var(--sp-3) var(--sp-4);
+  margin-bottom: var(--sp-2);
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--t-base), border-color var(--t-base);
+}
+
+.m-order-card:active,
+.m-menu-card:active {
+  transform: scale(0.98);
+  border-color: var(--clr-border-strong);
+}
+
+.m-order-card__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--sp-1);
+}
+
+.m-order-card__id {
+  font-weight: var(--fw-bold);
+  color: var(--clr-soft-brown);
+  font-feature-settings: var(--num-tabular);
+  font-size: var(--fs-xs);
+  text-transform: uppercase;
+  letter-spacing: var(--ls-wide);
+}
+
+.m-order-card__customer {
+  font-family: var(--font-display);
+  font-weight: var(--fw-semibold);
+  font-size: var(--fs-md);
+  color: var(--clr-ink);
+  margin-bottom: var(--sp-1);
+}
+
+.m-order-card__meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: var(--fs-sm);
+  color: var(--clr-soft-brown);
+}
+
+.m-order-card__total {
+  color: var(--clr-primary-deep);
+  font-weight: var(--fw-bold);
+  font-feature-settings: var(--num-tabular);
+}
+
+/* Menu card mobile */
+.m-menu-card {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  gap: var(--sp-3);
+  align-items: start;
+}
+
+.m-menu-card__media {
+  width: 64px;
+  height: 64px;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(135deg, var(--clr-primary-soft), var(--clr-accent-amber));
+}
+
+.m-menu-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  min-width: 0;
+}
+
+.m-menu-card__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--sp-2);
+}
+
+.m-menu-card__name {
+  font-family: var(--font-display);
+  font-weight: var(--fw-semibold);
+  font-size: var(--fs-sm);
+  color: var(--clr-ink);
+  flex: 1;
+  min-width: 0;
+}
+
+.m-menu-card__price {
+  color: var(--clr-primary-deep);
+  font-weight: var(--fw-bold);
+  font-feature-settings: var(--num-tabular);
+  font-size: var(--fs-sm);
+  white-space: nowrap;
+}
+
+.m-menu-card__meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: var(--fs-xs);
+  color: var(--clr-soft-brown);
+}
+
+.m-menu-card__actions {
+  display: flex;
+  gap: var(--sp-1);
+  margin-top: var(--sp-1);
+}
+
+.m-menu-card.is-sold-out { opacity: 0.6; }
+
+/* ============================================================
    SETTINGS LAYOUT HELPERS
    ============================================================ */
 .settings-grid-2col {

@@ -218,11 +218,13 @@
 }
 
 /* ============================================================
-   MOBILE NATIVE APP MODE (under 768px)
-   Hide sidebar, show bottom-tab nav, stack stat cards 2x2,
-   convert tables to card lists.
+   MOBILE NATIVE APP MODE (under 900px)
+   Hide sidebar, show bottom-tab nav, stack stat cards 2x2.
+   Tables are rendered directly as cards via JS (orders-table.js +
+   menu-crud.js + dashboard.html inline script), so no CSS reflow
+   needed for table rows in this block.
    ============================================================ */
-@media (max-width: 768px) {
+@media (max-width: 900px) {
   .admin-app {
     grid-template-columns: 1fr;
   }
@@ -265,7 +267,7 @@
     gap: var(--sp-4);
   }
 
-  /* ---- Tables become card lists ---- */
+  /* Hide the table chrome on mobile -- cards rendered separately by JS */
   .data-table {
     background: transparent;
     border: none;
@@ -277,50 +279,6 @@
   .data-table__head {
     display: none;
   }
-
-  .data-table__row,
-  .dash-orders-condensed {
-    display: grid !important;
-    grid-template-columns: auto 1fr auto !important;
-    grid-template-areas:
-      "id customer status"
-      "items total action";
-    gap: var(--sp-1) var(--sp-3);
-    background: var(--clr-card);
-    border: 1px solid var(--clr-border);
-    border-radius: var(--radius-md);
-    padding: var(--sp-3) var(--sp-4);
-    margin-bottom: var(--sp-2);
-    box-shadow: var(--shadow-sm);
-  }
-
-  .data-table--orders .data-table__row > :nth-child(1),
-  .dash-orders-condensed > :nth-child(1) { grid-area: id; }
-  .data-table--orders .data-table__row > :nth-child(2),
-  .dash-orders-condensed > :nth-child(2) { grid-area: customer; font-weight: var(--fw-semibold); }
-  .data-table--orders .data-table__row > :nth-child(3) { grid-area: items; color: var(--clr-soft-brown); font-size: var(--fs-xs); }
-  .data-table--orders .data-table__row > :nth-child(4),
-  .dash-orders-condensed > :nth-child(3) { grid-area: total; font-weight: var(--fw-bold); color: var(--clr-primary-deep); }
-  .data-table--orders .data-table__row > :nth-child(5),
-  .dash-orders-condensed > :nth-child(4) { grid-area: status; justify-self: end; }
-  .data-table--orders .data-table__row > :nth-child(6) { grid-area: action; justify-self: end; }
-  .dash-orders-condensed .dash-time { grid-area: items; color: var(--clr-soft-brown); font-size: var(--fs-xs); }
-
-  /* Menu CRUD table -> cards */
-  .data-table--menu .data-table__row {
-    grid-template-columns: 56px 1fr auto !important;
-    grid-template-areas:
-      "img name actions"
-      "img meta toggle" !important;
-    gap: var(--sp-2) var(--sp-3);
-  }
-  .data-table--menu .data-table__row > :nth-child(1) { grid-area: img; }
-  .data-table--menu .data-table__row > :nth-child(2) { grid-area: name; font-weight: var(--fw-semibold); }
-  .data-table--menu .data-table__row > :nth-child(3) { grid-area: meta; color: var(--clr-soft-brown); font-size: var(--fs-xs); }
-  .data-table--menu .data-table__row > :nth-child(4) { grid-area: meta; color: var(--clr-primary-deep); font-weight: var(--fw-bold); justify-self: end; }
-  .data-table--menu .data-table__row > :nth-child(5) { display: none; }
-  .data-table--menu .data-table__row > :nth-child(6) { grid-area: toggle; justify-self: end; }
-  .data-table--menu .data-table__row > :nth-child(7) { grid-area: actions; justify-self: end; }
 
   /* Toolbar stacks */
   .orders-toolbar {
@@ -385,6 +343,6 @@
 }
 
 /* Hide bottom-tab on desktop */
-@media (min-width: 769px) {
+@media (min-width: 901px) {
   .admin-bottom-tab { display: none; }
 }

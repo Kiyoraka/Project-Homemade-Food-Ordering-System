@@ -7,6 +7,8 @@
 let menuState = MENU_ADMIN.slice();
 let editingId = null;
 
+function isMobileMenuView() { return window.innerWidth < 900; }
+
 function renderMenuTable() {
   const target = document.querySelector("[data-menu-table-body]");
   if (!target) return;
@@ -16,32 +18,74 @@ function renderMenuTable() {
     return;
   }
 
-  target.innerHTML = menuState.map(item => `
-    <div class="data-table__row">
-      <div class="data-table__cell"><div class="menu-cell-img"></div></div>
-      <div class="data-table__cell">
-        <strong>${item.name}</strong>
-        <div class="text-muted" style="font-size:11px">
-          ${item.tags.map(t => `<span class="tag-chip">${t}</span>`).join("")}
+  if (isMobileMenuView()) {
+    target.innerHTML = menuState.map(item => `
+      <div class="m-menu-card ${item.available ? "" : "is-sold-out"}">
+        <div class="m-menu-card__media"></div>
+        <div class="m-menu-card__body">
+          <div class="m-menu-card__head">
+            <span class="m-menu-card__name">${item.name}</span>
+            <span class="m-menu-card__price">${formatPrice(item.price)}</span>
+          </div>
+          <div class="m-menu-card__meta">
+            <span style="text-transform:capitalize">${item.category} &middot; ${item.stock} in stock</span>
+            <label class="toggle" onclick="event.stopPropagation()">
+              <input type="checkbox" ${item.available ? "checked" : ""}
+                     onchange="toggleAvailable('${item.id}')">
+              <span class="toggle__track"></span>
+            </label>
+          </div>
+          <div class="m-menu-card__actions">
+            <button class="btn btn--ghost btn--sm" onclick="openEditModal('${item.id}')">Edit</button>
+            <button class="btn btn--text btn--sm" onclick="deleteItem('${item.id}')">Delete</button>
+          </div>
         </div>
       </div>
-      <div class="data-table__cell" style="text-transform:capitalize">${item.category}</div>
-      <div class="data-table__cell data-table__cell-money">${formatPrice(item.price)}</div>
-      <div class="data-table__cell">${item.stock}</div>
-      <div class="data-table__cell">
-        <label class="toggle">
-          <input type="checkbox" ${item.available ? "checked" : ""}
-                 onchange="toggleAvailable('${item.id}')">
-          <span class="toggle__track"></span>
-        </label>
+    `).join("");
+  } else {
+    target.innerHTML = menuState.map(item => `
+      <div class="data-table__row">
+        <div class="data-table__cell"><div class="menu-cell-img"></div></div>
+        <div class="data-table__cell">
+          <strong>${item.name}</strong>
+          <div class="text-muted" style="font-size:11px">
+            ${item.tags.map(t => `<span class="tag-chip">${t}</span>`).join("")}
+          </div>
+        </div>
+        <div class="data-table__cell" style="text-transform:capitalize">${item.category}</div>
+        <div class="data-table__cell data-table__cell-money">${formatPrice(item.price)}</div>
+        <div class="data-table__cell">${item.stock}</div>
+        <div class="data-table__cell">
+          <label class="toggle">
+            <input type="checkbox" ${item.available ? "checked" : ""}
+                   onchange="toggleAvailable('${item.id}')">
+            <span class="toggle__track"></span>
+          </label>
+        </div>
+        <div class="data-table__cell menu-cell-actions">
+          <button class="btn btn--ghost btn--sm" onclick="openEditModal('${item.id}')">Edit</button>
+          <button class="btn btn--text btn--sm" onclick="deleteItem('${item.id}')">Delete</button>
+        </div>
       </div>
-      <div class="data-table__cell menu-cell-actions">
-        <button class="btn btn--ghost btn--sm" onclick="openEditModal('${item.id}')">Edit</button>
-        <button class="btn btn--text btn--sm" onclick="deleteItem('${item.id}')">Delete</button>
-      </div>
-    </div>
-  `).join("");
+    `).join("");
+  }
 }
+
+// Re-render on viewport crossing breakpoint
+window.addEventListener("resize", (function () {
+  let lastMobile = isMobileMenuView();
+  let resizeTimer;
+  return function () {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function () {
+      const nowMobile = isMobileMenuView();
+      if (nowMobile !== lastMobile) {
+        lastMobile = nowMobile;
+        renderMenuTable();
+      }
+    }, 250);
+  };
+})());
 
 function toggleAvailable(id) {
   const item = menuState.find(i => i.id === id);

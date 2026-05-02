@@ -3,11 +3,126 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Home — Mama Aminah's</title>
+  <title>Mama Aminah's Kitchen — Made with love, delivered warm</title>
   <link rel="stylesheet" href="css/base.css" />
   <link rel="stylesheet" href="css/phone-frame.css" />
   <link rel="stylesheet" href="css/components.css" />
   <link rel="stylesheet" href="css/pages.css" />
+  <style>
+    /* Mobile landing-only styles */
+    .m-hero {
+      padding: 24px 16px 16px;
+      text-align: center;
+    }
+    .m-hero__visual {
+      width: 100%;
+      max-width: 280px;
+      aspect-ratio: 4/3;
+      margin: 0 auto 16px;
+      border-radius: 16px;
+      background: linear-gradient(160deg, var(--clr-accent-amber) 0%, var(--clr-primary) 60%, var(--clr-primary-deep) 100%);
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+    }
+    .m-hero__visual::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: var(--texture-paper-grain);
+      opacity: 0.3;
+      mix-blend-mode: multiply;
+    }
+    .m-hero__kicker {
+      font-family: var(--font-accent);
+      color: var(--clr-primary-deep);
+      font-size: 22px;
+      margin-bottom: 4px;
+    }
+    .m-hero__title {
+      font-family: var(--font-display);
+      font-size: 26px;
+      font-weight: 600;
+      line-height: 1.15;
+      margin: 0 0 10px;
+      letter-spacing: -0.02em;
+    }
+    .m-hero__title em {
+      color: var(--clr-primary-deep);
+      font-style: normal;
+      background: linear-gradient(180deg, transparent 70%, var(--clr-accent-amber) 70%);
+      padding-inline: 3px;
+    }
+    .m-hero__lede {
+      font-size: 13px;
+      color: var(--clr-ink-muted);
+      max-width: 280px;
+      margin: 0 auto 16px;
+      line-height: 1.45;
+    }
+    .m-hero__cta {
+      width: 100%;
+    }
+    .m-about {
+      padding: 24px 16px;
+      text-align: center;
+      background: linear-gradient(180deg, var(--clr-cream) 0%, var(--clr-primary-soft) 100%);
+      margin: 16px 0;
+    }
+    .m-about__label {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--clr-copper);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .m-about__heading {
+      font-family: var(--font-display);
+      font-size: 18px;
+      margin: 0 0 8px;
+      font-weight: 600;
+    }
+    .m-about__copy {
+      font-size: 13px;
+      color: var(--clr-ink-muted);
+      line-height: 1.5;
+      margin: 0 0 12px;
+    }
+    .m-testimonial {
+      padding: 16px;
+      background: var(--clr-card);
+      border: 1px solid var(--clr-border);
+      border-radius: 12px;
+      margin: 0 16px 12px;
+    }
+    .m-testimonial__stars {
+      color: var(--clr-accent-amber);
+      font-size: 14px;
+      margin-bottom: 6px;
+      letter-spacing: 1px;
+    }
+    .m-testimonial__quote {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 13px;
+      margin: 0 0 6px;
+      line-height: 1.4;
+    }
+    .m-testimonial__author {
+      font-size: 11px;
+      color: var(--clr-soft-brown);
+    }
+    .m-divider-sprig {
+      display: block;
+      width: 60px;
+      height: 3px;
+      margin: 12px auto;
+      background: linear-gradient(90deg, transparent, var(--clr-copper), var(--clr-accent-amber), var(--clr-copper), transparent);
+      border-radius: 999px;
+      opacity: 0.7;
+    }
+  </style>
 </head>
 <body>
 <script src="../shared/auto-route.js"></script>
@@ -19,30 +134,40 @@
   </div>
 
   <div class="phone-content">
-    <!-- Greeting -->
-    <div class="greeting">
-      <div class="greeting__hello">Selamat pagi, <span id="user-first">Aliff</span></div>
-      <div class="greeting__sub">What feels like home today?</div>
-    </div>
 
-    <!-- Search -->
-    <div class="search-bar">
-      <span class="search-bar__icon">&#128270;</span>
-      <input class="search-bar__input" placeholder="Search dish..." />
-    </div>
+    <!-- HERO -->
+    <section class="m-hero">
+      <div class="m-hero__visual" role="img" aria-label="Mama at the kitchen counter"></div>
+      <div class="m-hero__kicker">~ Welcome home ~</div>
+      <h1 class="m-hero__title">Made with <em>love</em>,<br>delivered warm</h1>
+      <p class="m-hero__lede">Authentic homemade meals from Mama's kitchen in Bangsar. Fresh daily, prepared with care.</p>
+      <a href="menu.html" class="btn btn--primary btn--lg m-hero__cta">Order today's menu</a>
+    </section>
 
-    <!-- Today's Picks (horizontal scroll) -->
+    <!-- TODAY'S PICKS -->
     <div class="m-section-head">
       <h3>Today's picks</h3>
       <a href="menu.html">View all</a>
     </div>
     <div class="h-scroll" id="picks"></div>
 
-    <!-- Reorder -->
+    <!-- ABOUT TEASER -->
+    <section class="m-about">
+      <div class="m-about__label">OUR STORY</div>
+      <h2 class="m-about__heading">Three generations,<br>one kitchen</h2>
+      <span class="m-divider-sprig"></span>
+      <p class="m-about__copy">
+        Mama Aminah cooks from a family recipe book passed down for three
+        generations. Every dish is made the same morning it's delivered, with
+        ingredients sourced from Pasar Bangsar before sunrise.
+      </p>
+    </section>
+
+    <!-- TESTIMONIALS -->
     <div class="m-section-head">
-      <h3>Reorder favourites</h3>
+      <h3>Kind words</h3>
     </div>
-    <ul class="reorder-list" id="reorder-list"></ul>
+    <div id="testimonials"></div>
 
     <div style="height:24px"></div>
   </div>
@@ -55,8 +180,6 @@
 <script src="js/cart.js"></script>
 <script>
 document.addEventListener("DOMContentLoaded", () => {
-  document.getElementById("user-first").textContent = USER.name;
-
   // Today's picks (horizontal cards)
   const picks = MENU.filter(m => m.available).slice(0, 5);
   document.getElementById("picks").innerHTML = picks.map(item => `
@@ -69,17 +192,14 @@ document.addEventListener("DOMContentLoaded", () => {
     </div>
   `).join("");
 
-  // Reorder list
-  document.getElementById("reorder-list").innerHTML = REORDER.map(id => {
-    const item = getMenuItem(id);
-    if (!item) return "";
-    return `
-      <li>
-        <span><strong>${item.name}</strong> &middot; <span class="text-muted" style="color:var(--clr-soft-brown)">${formatPrice(item.price)}</span></span>
-        <button onclick="mAdd('${item.id}')" aria-label="Reorder">&#8635;</button>
-      </li>
-    `;
-  }).join("");
+  // Testimonials
+  document.getElementById("testimonials").innerHTML = TESTIMONIALS.map(t => `
+    <div class="m-testimonial">
+      <div class="m-testimonial__stars">${"&#9733;".repeat(t.rating)}</div>
+      <p class="m-testimonial__quote">"${t.quote}"</p>
+      <p class="m-testimonial__author">— ${t.author}, ${t.location}</p>
+    </div>
+  `).join("");
 });
 </script>
 </body>

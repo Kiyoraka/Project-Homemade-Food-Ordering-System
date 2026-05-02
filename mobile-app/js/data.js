@@ -14,17 +14,14 @@ const COOK = {
   contact: { phone: "+60 12-345 6789", whatsapp: "https://wa.me/60123456789" }
 };
 
-const USER = {
-  name: "Aliff",
-  fullName: "Aliff Kamaruddin",
-  phone: "+60 12-987 6543",
-  email: "aliff@example.my",
-  addresses: [
-    { id: "a01", label: "Home", line: "23B Jln Bangsar Utama, Bangsar" },
-    { id: "a02", label: "Office", line: "Level 14, Menara KLCC, KL Sentral" }
-  ],
-  favourites: ["m01", "m05"]
-};
+/* Guest checkout -- no logged-in user concept.
+   Customer identity captured at checkout via phone number. */
+
+const TESTIMONIALS = [
+  { rating: 5, quote: "Tastes like home. The rendang took me back to my grandmother's kitchen.", author: "Aishah K.", location: "Bangsar" },
+  { rating: 5, quote: "Mama packed extra sambal because she remembered Dad likes it spicy. That detail meant everything.", author: "Faizal A.", location: "Mid Valley" },
+  { rating: 5, quote: "Real food made by a real person. You can taste the difference.", author: "Rahim B.", location: "KL Sentral" }
+];
 
 const CATEGORIES = [
   { id: "all",      label: "All" },
@@ -50,7 +47,7 @@ const MENU = [
   { id: "m12", name: "Kuih Lapis",         category: "desserts", price: 5.50,  available: true,  badge: null }
 ];
 
-const REORDER = ["m04", "m05", "m10"];  // last-week favourites
+/* (REORDER removed -- no per-user history without accounts) */
 
 /* Active mock order shown in track tab.
    Customer phone enables guest-tracking-by-phone. */

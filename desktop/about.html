@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Mama Aminah — Mama Aminah's Kitchen</title>
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html">
+        <span class="brand__mark">A</span>
+        <span>Mama Aminah's</span>
+      </a>
+      <nav class="top-nav">
+        <a class="top-nav__link" href="index.html">Home</a>
+        <a class="top-nav__link is-active" href="about.html">About</a>
+        <a class="top-nav__link" href="menu.html">Menu</a>
+        <a class="top-nav__link" href="track.html">Track</a>
+      </nav>
+      <button class="cart-trigger" data-cart-open>
+        <span>Cart</span>
+        <span class="cart-trigger__count" data-cart-count>0</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="about-page">
+    <div class="container container-narrow">
+      <div class="about-page__intro">
+        <span class="handwritten">~ Our story ~</span>
+        <h1>Three generations,<br>one kitchen</h1>
+        <span class="divider-sprig"></span>
+        <p class="text-muted">A small kitchen in Bangsar. A family recipe book. A daughter who never wanted her mother's food to be forgotten.</p>
+      </div>
+
+      <article class="stack-loose">
+        <p>Mama Aminah was born in 1962 in Kelantan, the second of seven daughters in a family where every meal was an event. Her mother — Nenek Salmah — taught her to cook before she could read, by listening to the rhythm of the spice grinder and the scent of toasting belacan.</p>
+
+        <p>When Mama moved to Kuala Lumpur in the eighties, she brought with her a stained exercise book filled with recipes in Bahasa Melayu and the occasional Jawi annotation. That book is still in her kitchen today, propped against the rice cooker, splattered with two decades of cooking.</p>
+
+        <p>This online shop is her daughter's project — a way to share Mama's food with people in Bangsar, Mid Valley, and Brickfields who don't have a Mama of their own nearby.</p>
+      </article>
+
+      <div class="about-gallery">
+        <div class="about-gallery__tile" aria-label="Spice grinder"></div>
+        <div class="about-gallery__tile" aria-label="The recipe book"></div>
+        <div class="about-gallery__tile" aria-label="Pasar Bangsar morning"></div>
+        <div class="about-gallery__tile" aria-label="Mama's hands"></div>
+      </div>
+
+      <h2 style="margin-top:48px">Recipe lineage</h2>
+      <span class="divider-sprig"></span>
+
+      <div class="recipe-lineage">
+        <div class="recipe-lineage__year">1947</div>
+        <div class="recipe-lineage__title">Nenek Salmah's Nasi Lemak</div>
+        <div class="recipe-lineage__body">Pandan-and-coconut rice from a Kelantanese village kitchen. The sambal recipe alone takes nineteen ingredients to be right.</div>
+      </div>
+
+      <div class="recipe-lineage">
+        <div class="recipe-lineage__year">1985</div>
+        <div class="recipe-lineage__title">Mama Aminah's Rendang</div>
+        <div class="recipe-lineage__body">Six hours over low heat with toasted kerisik. Mama refined her mother's version after marrying into a Negeri Sembilan family.</div>
+      </div>
+
+      <div class="recipe-lineage">
+        <div class="recipe-lineage__year">2026</div>
+        <div class="recipe-lineage__title">The shop you're reading now</div>
+        <div class="recipe-lineage__body">Mama's daughter built this storefront so the family kitchen could feed beyond its own dining table. Same recipes. Same hands. Just an order form on the front.</div>
+      </div>
+
+      <h2 style="margin-top:48px">Hygiene and certification</h2>
+      <span class="divider-sprig"></span>
+
+      <p>The kitchen is JAKIM-halal certified and inspected quarterly by MOH (Ministry of Health). All ingredients are sourced from Pasar Bangsar before sunrise, and every dish is cooked the morning it's delivered — no freezer storage beyond raw ingredients.</p>
+
+      <p style="margin-top:16px">
+        <span class="cert-badge">
+          <span>&#10003;</span>
+          <span>JAKIM Halal Certified — JAKIM/HC/2025/00482</span>
+        </span>
+      </p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__bottom">
+        &copy; 2026 Mama Aminah's Kitchen.
+        <a href="index.html">Home</a> &middot;
+        <a href="menu.html">Menu</a> &middot;
+        <a href="track.html">Track</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="cart-drawer-backdrop"></div>
+  <aside class="cart-drawer">
+    <div class="cart-drawer__head">
+      <h3 class="cart-drawer__title">Your Cart</h3>
+      <button class="cart-drawer__close" data-cart-close>&times;</button>
+    </div>
+    <div class="cart-drawer__body" data-cart-body></div>
+    <div class="cart-drawer__foot">
+      <div class="cart-drawer__total">
+        <span>Subtotal</span>
+        <span data-cart-total class="tabular">RM 0.00</span>
+      </div>
+      <button class="btn btn--primary btn--block btn--lg" data-cart-checkout>Checkout</button>
+    </div>
+  </aside>
+
+  <script src="js/data.js"></script>
+  <script src="js/cart.js"></script>
+</body>
+</html>
